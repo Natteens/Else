@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "e95f1389-e3bf-51ad-8faf-0a76cacd3412",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "e61b8bc3-981e-4fff-afdf-405d7d96faec",
+      "name": "Jump_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "9dda39ba-59e7-4b95-b910-70ec02440dc5",
+      "name": "Jump_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "712b368c-49bc-4450-92a0-20358bcdf245",
+      "name": "Jump_02",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "ffac0e00-00d6-408e-bd35-e299232321f2",
+      "name": "Jump_03",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "bb392659-8c44-4555-8da5-65ead9a36d94",
+      "name": "Jump_04",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

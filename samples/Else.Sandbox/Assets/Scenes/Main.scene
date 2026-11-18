@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "id": "4ba5b8bd-0db0-4691-a398-a08eadf6aa01",
+  "name": "Main",
+  "objects": [
+    {
+      "id": "d62d2522-7505-452d-92ba-ab8678c884d4",
+      "name": "Player",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -2,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1.5,
+          1.5,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "8c28a56f-e53a-4b2d-9b0e-36b78ed24431",
+          "type": "Else.Sandbox.SpritePlayerController",
+          "enabled": true,
+          "values": {
+            "ResetPoint": "57a09b37-9186-4002-ba18-88f49ae0d921",
+            "Speed": 3.5
+          }
+        },
+        {
+          "id": "370db466-5698-475f-bbdc-69f5d7efbb4c",
+          "type": "Else.SpriteRenderer",
+          "enabled": true,
+          "values": {
+            "Sprite": {
+              "asset": "75600f6f-1901-462f-adf0-da5be5aaa27d",
+              "subAsset": "sprite"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "57a09b37-9186-4002-ba18-88f49ae0d921",
+      "name": "Reset Point",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -2,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "id": "cb81922c-dc05-4632-8fc5-277b51557017",
+      "name": "Camera",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "f2efae05-e709-4b76-9630-06f33539f63f",
+          "type": "Else.Camera2D",
+          "enabled": true,
+          "values": {
+            "OrthographicSize": 5
+          }
+        }
+      ]
+    }
+  ]
+}

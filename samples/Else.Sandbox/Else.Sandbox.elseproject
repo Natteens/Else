@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Else Sandbox",
+  "assetRoot": "Assets",
+  "startupScene": "4ba5b8bd-0db0-4691-a398-a08eadf6aa01",
+  "input": "dce61161-5ce2-4cca-83ce-114c1f6d5977",
+  "inputNamespace": "Else.Sandbox",
+  "settings": {
+    "title": "Else Sandbox",
+    "width": 1280,
+    "height": 720,
+    "targetFPS": 60
+  }
+}

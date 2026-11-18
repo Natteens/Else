@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "c3821c02-2d29-5259-bae5-24cf82bec4fb",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "c59446e3-3e39-44c3-9f7c-d188ef54e216",
+      "name": "RunTurn_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "7efc2b60-fff8-4e12-97bb-79ad6c1703d3",
+      "name": "RunTurn_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "2a16d11f-8027-4666-a076-1f89dd0d8718",
+      "name": "RunTurn_02",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e8ad3ea9-88da-4711-9cde-551d041f198d",
+      "name": "RunTurn_03",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

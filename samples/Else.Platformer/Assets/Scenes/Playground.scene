@@ -1,0 +1,1068 @@
+{
+  "version": 1,
+  "id": "191bc891-85c1-597c-9447-793ebb7d961f",
+  "name": "Movement Playground",
+  "objects": [
+    {
+      "id": "5dea50a3-d128-570a-b5e9-425e8e92d7f1",
+      "name": "Camera",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -8.8,
+          1.25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "8a70a50f-4497-57cb-a61d-8ecf1bb89ff2",
+          "type": "Else.Camera2D",
+          "enabled": true,
+          "values": {
+            "OrthographicSize": 3.9
+          }
+        },
+        {
+          "id": "1590b094-f63b-580e-acd6-bcd53256a55c",
+          "type": "Else.Platformer.PlaygroundCamera",
+          "enabled": true,
+          "values": {
+            "Target": "9fea66a8-92ef-5f05-8a00-f3ed07b58643"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4faa28ad-bfc7-50db-b53e-5b0e62a5ad63",
+      "name": "Flat ground",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -10.5,
+          -1.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "4ef40310-15ba-530f-a380-4a6239d9366f",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              9,
+              0.8
+            ]
+          }
+        },
+        {
+          "id": "b55b45ac-571e-5cdb-808e-92bcff4109fd",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              9,
+              0.8
+            ],
+            "Color": [
+              52,
+              82,
+              111,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed44b2f5-2022-51f9-be54-b5bc6cbfabf2",
+      "name": "Walkable ramp",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -3.886067415730337,
+          0.041292134831460686,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.22485950669875843,
+          0.9743911956946198
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "b3b18021-16bf-5977-b8cd-cbbb4726911f",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              4.45,
+              0.52
+            ]
+          }
+        },
+        {
+          "id": "ede50444-4a04-56db-8ec9-25917f656d59",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              4.45,
+              0.52
+            ],
+            "Color": [
+              60,
+              96,
+              126,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "463aeddf-4e97-57c8-86d8-ec1ee8d80e6b",
+      "name": "Ledge and passage",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          0.5,
+          0.91,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "69b1ae24-92ab-5acf-9e37-5b958ba55b7b",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              5,
+              0.68
+            ]
+          }
+        },
+        {
+          "id": "42e7e8cb-76ab-5f52-9bda-d5f93e34e7db",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              5,
+              0.68
+            ],
+            "Color": [
+              52,
+              82,
+              111,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "c5fefeef-535d-5e0f-b4d7-4055620ace5c",
+      "name": "Low ceiling",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          0.28,
+          2.68,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "0c52caae-0403-5c06-86af-b8a5a42588f7",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              3.2,
+              0.42
+            ]
+          }
+        },
+        {
+          "id": "2267aa1b-c900-58fc-8339-c49501c40745",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              3.2,
+              0.42
+            ],
+            "Color": [
+              110,
+              84,
+              125,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "4e2d77c7-02a1-5bb3-b772-07278bb4c955",
+      "name": "Lower landing",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          8,
+          -1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "ea9bfc60-1355-5385-9967-884429f8340a",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              10,
+              0.7
+            ]
+          }
+        },
+        {
+          "id": "363c9bff-ddae-5cfc-ba3d-0bd496175972",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              10,
+              0.7
+            ],
+            "Color": [
+              52,
+              82,
+              111,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "209f2a51-31ae-5ba3-8832-3a7c4c5d7445",
+      "name": "Start wall",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -14.9,
+          0.42,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "6ef4cd1c-5f51-5d40-88bf-3127503e4360",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              0.2,
+              2.9
+            ]
+          }
+        },
+        {
+          "id": "8532c7ef-6d74-5648-8dba-2d1b9652d5bd",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              0.2,
+              2.9
+            ],
+            "Color": [
+              105,
+              124,
+              154,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "f36c6298-9bca-5e0e-b1b4-b9d68d967791",
+      "name": "Thin dash obstacle",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          12.6,
+          0.16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "5e2db9cf-6cec-572d-a822-b6336c92da09",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              0.12,
+              1.62
+            ]
+          }
+        },
+        {
+          "id": "0b07b5bd-0c3e-5247-9b69-7e5de74d5839",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              0.12,
+              1.62
+            ],
+            "Color": [
+              164,
+              104,
+              114,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "1cada9bf-bb31-523c-938e-1c134036906a",
+      "name": "Moving platform",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          9.3,
+          0.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "f81c835b-f017-586d-a3cc-f9c812dfd6e5",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              2.65,
+              0.33
+            ]
+          }
+        },
+        {
+          "id": "68ae1c47-d2e4-5d95-a938-2545159e3af8",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              2.65,
+              0.33
+            ],
+            "Color": [
+              105,
+              91,
+              60,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        },
+        {
+          "id": "701b520f-ca39-5216-8ace-d83d22f7f6a0",
+          "type": "Else.Rigidbody2D",
+          "enabled": true,
+          "values": {
+            "Type": "Kinematic"
+          }
+        },
+        {
+          "id": "e9dbb4d0-8e32-518c-b5dc-f883465cb516",
+          "type": "Else.Platformer.PlatformMotion",
+          "enabled": true,
+          "values": {
+            "Rigidbody": "701b520f-ca39-5216-8ace-d83d22f7f6a0",
+            "Distance": 1.6,
+            "Frequency": 1.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "9a44222c-e411-534a-b16a-80e9939e0c4a",
+      "name": "Steep ramp",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          14.999939647837346,
+          0.7968053430516934,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.5202677580966111,
+          0.8540031966480723
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "f800b29c-d5a7-5059-93f8-038a6896f3f6",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              3.4885527085024814,
+              0.45
+            ]
+          }
+        },
+        {
+          "id": "6cd5cb15-616a-5737-95f7-fa17c06ede8a",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              3.4885527085024814,
+              0.45
+            ],
+            "Color": [
+              104,
+              83,
+              114,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "3acdce03-c4d0-54fa-b6d9-3e55e4fb5c9d",
+      "name": "Upper lip",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          18,
+          2.16,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "c7f86e5c-9985-5d73-8845-9e2418b99ecd",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              4.8,
+              0.58
+            ]
+          }
+        },
+        {
+          "id": "e21e22bb-3c08-5803-8733-90a679a1fa3c",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              4.8,
+              0.58
+            ],
+            "Color": [
+              52,
+              82,
+              111,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "48560409-bc2a-5815-8778-291f1b8485c4",
+      "name": "Steep ramp landing",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          16.6,
+          -1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "9da77aeb-9784-5d8d-9f16-4e8ad6d58857",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              7.5,
+              0.7
+            ]
+          }
+        },
+        {
+          "id": "0fda8dbe-eab0-5d0e-be30-c28330780586",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              7.5,
+              0.7
+            ],
+            "Color": [
+              52,
+              82,
+              111,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "74355049-2bfa-5de2-aedd-8855259bd3da",
+      "name": "End wall",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          20.25,
+          3.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "2be80f7a-08ed-5ca0-806e-ad13de77184d",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              0.28,
+              2.5
+            ]
+          }
+        },
+        {
+          "id": "3c0e6cae-b6e8-577d-9a63-d34ac2f094be",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              0.28,
+              2.5
+            ],
+            "Color": [
+              105,
+              124,
+              154,
+              255
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "f734e2bf-7e4f-5860-81c6-01ef37565740",
+      "name": "Sensor",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          7.3,
+          0.28,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "fd5baa08-d3ac-5fb2-a284-b71879c83ca4",
+          "type": "Else.BoxCollider2D",
+          "enabled": true,
+          "values": {
+            "Size": [
+              1.15,
+              1.8
+            ],
+            "IsSensor": true,
+            "Category": 2
+          }
+        },
+        {
+          "id": "39e7e4d1-e3a4-58e4-ae54-ae88b541cc9c",
+          "type": "Else.Platformer.TerrainVisual",
+          "enabled": true,
+          "values": {
+            "Pixel": {
+              "asset": "03c75bef-1b13-5087-bcc6-bf13e7f8f61f",
+              "subAsset": "sprite"
+            },
+            "Size": [
+              1.15,
+              1.8
+            ],
+            "Color": [
+              60,
+              173,
+              140,
+              60
+            ],
+            "EdgeColor": [
+              105,
+              161,
+              182,
+              255
+            ],
+            "EdgeHeight": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "d320be6e-5de3-5563-ac55-8557d2b42f2a",
+      "name": "Player",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          -10,
+          0.08,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "9fea66a8-92ef-5f05-8a00-f3ed07b58643",
+          "type": "Else.CharacterMotor2D",
+          "enabled": true,
+          "values": {
+            "Radius": 0.34,
+            "Height": 1.5,
+            "GroundSnap": 0.15
+          }
+        },
+        {
+          "id": "ad39655c-23e0-5abd-8cd7-8c8da71c6a1b",
+          "type": "Else.Platformer.PlayerController",
+          "enabled": true,
+          "values": {
+            "Motor": "9fea66a8-92ef-5f05-8a00-f3ed07b58643",
+            "Visual": "da0e7ff1-e791-5175-8473-cc7abd1dbecd",
+            "Idle": {
+              "asset": "4282d2d3-5738-53d8-85ab-f4d2a2f48f8e",
+              "subAsset": "sprite/131defbe-c211-4317-a88e-8b3c8a287444"
+            },
+            "Crouched": {
+              "asset": "733083c1-bcf2-522b-9d24-02a7bec95d6a",
+              "subAsset": "sprite/db4f2a87-bbe8-4766-afef-7c9c3ed28548"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "9cd7c3ed-2c86-5556-9949-f9411b542df5",
+      "name": "Player art",
+      "active": true,
+      "parent": "d320be6e-5de3-5563-ac55-8557d2b42f2a",
+      "transform": {
+        "position": [
+          0,
+          -0.75,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "da0e7ff1-e791-5175-8473-cc7abd1dbecd",
+          "type": "Else.SpriteRenderer",
+          "enabled": true,
+          "values": {
+            "SortingOrder": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "cf23858c-6bd7-5383-84aa-cf2010c28ba5",
+      "name": "Run sheet gallery",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          0.25,
+          3.4,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "d5a949b2-bd53-56f6-8345-9a0e2e567c00",
+          "type": "Else.Platformer.SpriteGallery",
+          "enabled": true,
+          "values": {
+            "Frames": [
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/78584343-94fc-4811-8bc6-b44cb4f0ca35"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/e053a08e-75de-4fd7-9295-ca30d78dd654"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/e3e3b4fc-c61c-4747-aa69-5167f73f1109"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/eca4f514-c11e-45a4-a1a4-c496bd4bfcab"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/3b399375-acf3-4962-b385-a99f3516e472"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/70bb455b-ce8f-4517-83fe-15d663e94743"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/610a6b60-35fd-41ae-8c59-75ce852b8f74"
+              },
+              {
+                "asset": "9347564d-50d2-5294-a7e6-7da713c0deac",
+                "subAsset": "sprite/0bd08265-7488-43de-bae0-5bc1c55f6b78"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

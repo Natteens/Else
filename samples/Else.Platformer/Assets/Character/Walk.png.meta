@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "8dbd3406-ab5f-5b5e-82f9-e14803792533",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "764ef9ce-c4ce-4d30-8b02-1ad3d6fcb012",
+      "name": "Walk_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "a3bcc835-e38d-4c25-a30e-9832c21090e5",
+      "name": "Walk_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "8fc533b2-68dd-4bfe-a78b-b2f0a92c9bc2",
+      "name": "Walk_02",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "0033bf4a-85b1-400e-8206-306742195427",
+      "name": "Walk_03",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "f7f9e5ce-9c19-4276-bd2b-dd37d5975c0f",
+      "name": "Walk_04",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "cee89875-78d0-4000-a3a0-d361da67f149",
+      "name": "Walk_05",
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "b01772ac-1aaa-40b2-abe6-fba487180c8b",
+      "name": "Walk_06",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "153425d6-23ac-49ef-a835-e9758fedadb5",
+      "name": "Walk_07",
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

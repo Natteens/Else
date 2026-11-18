@@ -1,0 +1,24 @@
+<Project>
+  <Target Name="PrepareElseProject" BeforeTargets="AssignTargetPaths;CoreCompile" DependsOnTargets="ResolveProjectReferences"
+          Condition="'$(ElseProjectFile)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_ElseGenerated>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)Else</_ElseGenerated>
+    </PropertyGroup>
+    <Exec Command="dotnet &quot;$(ElseProjectTool)&quot; prepare &quot;$(ElseProjectFile)&quot; &quot;$(_ElseGenerated)&quot;" />
+    <ReadLinesFromFile File="$(_ElseGenerated)/RuntimePaths.txt">
+      <Output TaskParameter="Lines" ItemName="_ElseRuntimePath" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <Compile Include="$(_ElseGenerated)/Input.g.cs" />
+      <Content Include="$(_ElseGenerated)/Runtime/%(_ElseRuntimePath.Identity)" Link="ElseContent/%(_ElseRuntimePath.Identity)"
+               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+  <Target Name="ReadElseDesignTimeInput" BeforeTargets="CoreCompile"
+          Condition="'$(ElseProjectFile)' != '' and '$(DesignTimeBuild)' == 'true'">
+    <ItemGroup>
+      <Compile Include="$(MSBuildProjectDirectory)/$(IntermediateOutputPath)Else/Input.g.cs"
+               Condition="Exists('$(MSBuildProjectDirectory)/$(IntermediateOutputPath)Else/Input.g.cs')" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ppy.SDL3-CS" Version="2026.1002.1" />
+    <PackageReference Include="Microsoft.Direct3D.DXC" Version="1.8.2505.32"
+                      GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+
+  </ItemGroup>
+  <PropertyGroup>
+    <DxcHostArch Condition="'$(PROCESSOR_ARCHITECTURE)' == 'ARM64'">arm64</DxcHostArch>
+    <DxcHostArch Condition="'$(DxcHostArch)' == ''">x64</DxcHostArch>
+    <DxcExecutable Condition="'$(DxcExecutable)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">$(PkgMicrosoft_Direct3D_DXC)/build/native/bin/$(DxcHostArch)/dxc.exe</DxcExecutable>
+    <DxcExecutable Condition="'$(DxcExecutable)' == ''">dxc</DxcExecutable>
+  </PropertyGroup>
+  <Target Name="CompileQuadShaders" BeforeTargets="CopyFilesToOutputDirectory"
+          Inputs="Quad.hlsl;$(MSBuildProjectFullPath)" Outputs="$(TargetDir)Quad.vs.dxil;$(TargetDir)Quad.ps.dxil;$(TargetDir)Quad.vs.spv;$(TargetDir)Quad.ps.spv">
+    <MakeDir Directories="$(TargetDir)" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -T vs_6_0 -E VSMain -Fo &quot;$(TargetDir)Quad.vs.dxil&quot; Quad.hlsl" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -T ps_6_0 -E PSMain -Fo &quot;$(TargetDir)Quad.ps.dxil&quot; Quad.hlsl" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -spirv -T vs_6_0 -E VSMain -Fo &quot;$(TargetDir)Quad.vs.spv&quot; Quad.hlsl" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -spirv -T ps_6_0 -E PSMain -Fo &quot;$(TargetDir)Quad.ps.spv&quot; Quad.hlsl" />
+  </Target>
+  <Target Name="PublishQuadShaders" BeforeTargets="ComputeFilesToPublish" DependsOnTargets="CompileQuadShaders">
+    <ItemGroup>
+      <QuadShader Include="$(TargetDir)Quad.vs.dxil;$(TargetDir)Quad.ps.dxil;$(TargetDir)Quad.vs.spv;$(TargetDir)Quad.ps.spv" />
+      <ResolvedFileToPublish Include="@(QuadShader)">
+        <RelativePath>%(QuadShader.Filename)%(QuadShader.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

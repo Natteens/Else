@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "1fda52e7-822f-5315-bf13-a0f2607edaa0",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "738dcef0-56f0-4855-b5c6-8a0622902ef1",
+      "name": "CrouchTurn_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "4fa9e3d8-ea64-4eda-954e-7590e1ac022c",
+      "name": "CrouchTurn_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "7d2592a5-6b99-49cf-a845-713a19c6f8f4",
+      "name": "CrouchTurn_02",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "697dcad2-23b4-4fdb-9d7d-5c55eb60c98c",
+      "name": "CrouchTurn_03",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

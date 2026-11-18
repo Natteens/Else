@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "9347564d-50d2-5294-a7e6-7da713c0deac",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "78584343-94fc-4811-8bc6-b44cb4f0ca35",
+      "name": "Run_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e053a08e-75de-4fd7-9295-ca30d78dd654",
+      "name": "Run_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e3e3b4fc-c61c-4747-aa69-5167f73f1109",
+      "name": "Run_02",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "eca4f514-c11e-45a4-a1a4-c496bd4bfcab",
+      "name": "Run_03",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "3b399375-acf3-4962-b385-a99f3516e472",
+      "name": "Run_04",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "70bb455b-ce8f-4517-83fe-15d663e94743",
+      "name": "Run_05",
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "610a6b60-35fd-41ae-8c59-75ce852b8f74",
+      "name": "Run_06",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "0bd08265-7488-43de-bae0-5bc1c55f6b78",
+      "name": "Run_07",
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

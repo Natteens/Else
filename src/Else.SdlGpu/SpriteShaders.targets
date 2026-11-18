@@ -1,0 +1,27 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Direct3D.DXC" Version="1.8.2505.32"
+                      GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+  </ItemGroup>
+  <PropertyGroup>
+    <ElseShaderName>$([System.IO.Path]::GetFileNameWithoutExtension('$(ElseSpriteShader)'))</ElseShaderName>
+    <DxcHostArch Condition="'$(PROCESSOR_ARCHITECTURE)' == 'ARM64'">arm64</DxcHostArch>
+    <DxcHostArch Condition="'$(DxcHostArch)' == ''">x64</DxcHostArch>
+    <DxcExecutable Condition="'$(DxcExecutable)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">$(PkgMicrosoft_Direct3D_DXC)/build/native/bin/$(DxcHostArch)/dxc.exe</DxcExecutable>
+    <DxcExecutable Condition="'$(DxcExecutable)' == ''">dxc</DxcExecutable>
+  </PropertyGroup>
+  <Target Name="CompileSpriteShaders" Inputs="$(ElseSpriteShader);$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath)"
+          Outputs="$(IntermediateOutputPath)$(ElseShaderName).vs.dxil;$(IntermediateOutputPath)$(ElseShaderName).ps.dxil;$(IntermediateOutputPath)$(ElseShaderName).vs.spv;$(IntermediateOutputPath)$(ElseShaderName).ps.spv">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -T vs_6_0 -E VSMain -Fo &quot;$(IntermediateOutputPath)$(ElseShaderName).vs.dxil&quot; &quot;$(ElseSpriteShader)&quot;" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -T ps_6_0 -E PSMain -Fo &quot;$(IntermediateOutputPath)$(ElseShaderName).ps.dxil&quot; &quot;$(ElseSpriteShader)&quot;" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -spirv -T vs_6_0 -E VSMain -Fo &quot;$(IntermediateOutputPath)$(ElseShaderName).vs.spv&quot; &quot;$(ElseSpriteShader)&quot;" />
+    <Exec Command="&quot;$(DxcExecutable)&quot; -spirv -T ps_6_0 -E PSMain -Fo &quot;$(IntermediateOutputPath)$(ElseShaderName).ps.spv&quot; &quot;$(ElseSpriteShader)&quot;" />
+  </Target>
+  <Target Name="EmbedSpriteShaders" BeforeTargets="AssignTargetPaths" DependsOnTargets="CompileSpriteShaders">
+    <ItemGroup>
+      <SpriteShader Include="$(IntermediateOutputPath)$(ElseShaderName).vs.dxil;$(IntermediateOutputPath)$(ElseShaderName).ps.dxil;$(IntermediateOutputPath)$(ElseShaderName).vs.spv;$(IntermediateOutputPath)$(ElseShaderName).ps.spv" />
+      <EmbeddedResource Include="@(SpriteShader)" WithCulture="false" LogicalName="%(SpriteShader.Filename)%(SpriteShader.Extension)" />
+    </ItemGroup>
+  </Target>
+</Project>

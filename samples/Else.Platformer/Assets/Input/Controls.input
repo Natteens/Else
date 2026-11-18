@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "id": "b002995f-f2b4-5677-8e11-371d5ed8fcf7",
+      "name": "Player",
+      "actions": [
+        {
+          "id": "d2657a2c-5756-505d-8175-36de6862408a",
+          "name": "Move",
+          "kind": "vector2",
+          "bindings": [
+            {
+              "id": "ba6c3d6b-9fd0-558c-b9da-42d232a02101",
+              "kind": "digital2d",
+              "controls": [
+                "A",
+                "D",
+                "W",
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a3b22e2b-8b17-562b-9657-2ed6c073b7ca",
+          "name": "Jump",
+          "kind": "button",
+          "bindings": [
+            {
+              "id": "b4387406-776b-5f41-bfe8-2a0913314c79",
+              "kind": "key",
+              "controls": [
+                "Space"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "42ffa80f-7bd4-5c38-a3d8-0547a97e283a",
+          "name": "Crouch",
+          "kind": "button",
+          "bindings": [
+            {
+              "id": "097d51e6-b4d9-5007-aa67-b4d64bf09306",
+              "kind": "key",
+              "controls": [
+                "S"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "864ecdc5-c24b-5635-b60c-0fb93ef94050",
+          "name": "Dash",
+          "kind": "button",
+          "bindings": [
+            {
+              "id": "49202a9a-9bc7-5311-82c1-83f25d7c00d9",
+              "kind": "key",
+              "controls": [
+                "J"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7a933bec-27b2-5e5a-9d5b-613339e361cd",
+          "name": "Reset",
+          "kind": "button",
+          "bindings": [
+            {
+              "id": "4fb629a8-c3ce-5604-a1cf-904528134083",
+              "kind": "key",
+              "controls": [
+                "R"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "82daf8b7-08a0-5da6-a8e2-33bda516a8cc",
+          "name": "Debug",
+          "kind": "button",
+          "bindings": [
+            {
+              "id": "ab8871ed-ed08-54b4-adec-7a4fbf8d824e",
+              "kind": "key",
+              "controls": [
+                "F"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

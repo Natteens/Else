@@ -1,0 +1,11 @@
+# Store text files with LF line endings; check them out with the platform's native endings.
+* text=auto
+
+# Binary assets must never be normalized.
+*.png binary
+*.aseprite binary
+*.ttf binary
+*.ico binary
+*.dll binary
+*.so binary
+*.dylib binary

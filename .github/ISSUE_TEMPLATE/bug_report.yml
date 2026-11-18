@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem in the Else runtime, tools, or editor
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: Else version or commit
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system, architecture, and display scale
+    validations:
+      required: true
+  - type: input
+    id: graphics
+    attributes:
+      label: Graphics backend, GPU, and desktop session
+      description: Include X11, XWayland, or native Wayland where applicable.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Relevant diagnostics
+      description: Include the application log or a minimal project when available.

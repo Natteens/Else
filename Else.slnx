@@ -1,2 +1,13 @@
 <Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Else.Sandbox/Else.Sandbox.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Else.Editor/Else.Editor.csproj" />
+    <Project Path="src/Else.ProjectTool/Else.ProjectTool.csproj" />
+    <Project Path="src/Else/Else.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Else.Tests/Else.Tests.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Else Physics Sample",
+  "assetRoot": "Assets",
+  "startupScene": "9d8ca55f-dac9-5566-bed8-3a9b9c58adbe",
+  "settings": {
+    "title": "Else Physics 2D",
+    "width": 1280,
+    "height": 720,
+    "targetFPS": 60
+  }
+}

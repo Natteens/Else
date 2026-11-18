@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "id": "67f28e72-4a3d-58fd-ba74-140de12c64f2",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "5db5dd73-096a-4ae3-974e-d34fefb97f91",
+      "name": "CrouchSneak_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "f5dc623c-9170-460b-8a14-6f8ce87df4c4",
+      "name": "CrouchSneak_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "d5160ca2-1259-4583-b578-fac4d9e1e7d1",
+      "name": "CrouchSneak_02",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "2142854a-4006-42da-9355-bac17760cd47",
+      "name": "CrouchSneak_03",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "fcdda67f-475f-4db5-966c-40e4918e2097",
+      "name": "CrouchSneak_04",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "d9e7b0bd-fe34-4513-a0af-51a8d8ab150e",
+      "name": "CrouchSneak_05",
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "cfe0af41-dd03-45cf-b9cb-9191219780d8",
+      "name": "CrouchSneak_06",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "82198785-4604-4dad-a976-7e10175ed5ca",
+      "name": "CrouchSneak_07",
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

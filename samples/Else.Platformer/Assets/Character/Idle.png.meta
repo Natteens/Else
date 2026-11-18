@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "4282d2d3-5738-53d8-85ab-f4d2a2f48f8e",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "131defbe-c211-4317-a88e-8b3c8a287444",
+      "name": "Idle_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

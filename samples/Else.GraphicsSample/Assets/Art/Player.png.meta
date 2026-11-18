@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "d9321e60-47b2-4f42-99d5-601325164a6e",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 32,
+    "pivotX": 0.5,
+    "pivotY": 0.5
+  },
+  "sprites": [
+    {
+      "id": "96c56914-3c46-4715-bcfe-d946a822df10",
+      "name": "Player_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "1a23afb7-c3e5-4224-89aa-a7db515488be",
+      "name": "Player_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "ecea2010-5bcf-4016-98de-b919c261c28c",
+      "name": "Player_02",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "e533d1aa-1bef-4f40-a388-723d177309ae",
+      "name": "Player_03",
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

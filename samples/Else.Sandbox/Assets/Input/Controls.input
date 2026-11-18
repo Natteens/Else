@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "id": "4c248f0b-de38-46b6-be87-e36eba9352c5",
+      "name": "Player",
+      "actions": [
+        {
+          "id": "328c5ad9-e28a-4ec9-ba12-0e33df989a72",
+          "name": "Move",
+          "kind": "vector2",
+          "bindings": [
+            { "id": "014f16ba-69ea-4580-b896-5d55d8c1c97f", "kind": "digital2d", "controls": ["A", "D", "W", "S"] },
+            { "id": "c43c2064-a98a-4289-87e1-d7c6b9457cd1", "kind": "stick", "controls": ["LeftX", "LeftY"] }
+          ]
+        },
+        {
+          "id": "15f43ce9-7334-4ab6-a563-dd983eae49f7",
+          "name": "Reset",
+          "kind": "button",
+          "bindings": [
+            { "id": "cb8a5df7-5e78-4962-b7ef-8f6063227a7e", "kind": "key", "controls": ["R"] },
+            { "id": "d24fc325-35d3-4163-b444-030e26eef727", "kind": "button", "controls": ["South"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "435f79c8-66c7-4535-b357-b766d88bdc75",
+      "name": "Vehicle",
+      "enabled": false,
+      "actions": [
+        {
+          "id": "f20971d2-21fc-458e-a4fe-c1aa8da6950e",
+          "name": "Throttle",
+          "kind": "scalar",
+          "bindings": [
+            { "id": "4d6d8686-19cd-4c68-9c75-2df231971ac8", "kind": "axis", "controls": ["RightTrigger"], "deadZone": 0.1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

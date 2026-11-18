@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "75600f6f-1901-462f-adf0-da5be5aaa27d",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 32,
+    "pivotX": 0.5,
+    "pivotY": 0.5
+  }
+}

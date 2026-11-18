@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "c37e4dfb-5d5a-43b4-895f-cc11b63eb94e",
+  "name": "Materials",
+  "objects": [
+    {
+      "id": "8b842417-2fba-4a9f-9bf6-684999294dbd",
+      "name": "Camera",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "2c416a23-b429-43ae-99d1-f227dbf9ca3d",
+          "type": "Else.Camera2D",
+          "enabled": true,
+          "values": {
+            "OrthographicSize": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "aa42a75e-d312-4d8d-8e5b-b00b110545e2",
+      "name": "Demo",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "6ba95145-7f8e-4877-8a32-1711ef4c89d5",
+          "type": "Else.GraphicsSample.MaterialDemo",
+          "enabled": true,
+          "values": {
+            "Alternate": {
+              "asset": "36217024-2e8d-40b1-9c40-9d83091075e4",
+              "subAsset": "sprite"
+            },
+            "Source": {
+              "asset": "d9321e60-47b2-4f42-99d5-601325164a6e",
+              "subAsset": "sprite"
+            },
+            "SheetFrames": [
+              {
+                "asset": "d9321e60-47b2-4f42-99d5-601325164a6e",
+                "subAsset": "sprite/96c56914-3c46-4715-bcfe-d946a822df10"
+              },
+              {
+                "asset": "d9321e60-47b2-4f42-99d5-601325164a6e",
+                "subAsset": "sprite/1a23afb7-c3e5-4224-89aa-a7db515488be"
+              },
+              {
+                "asset": "d9321e60-47b2-4f42-99d5-601325164a6e",
+                "subAsset": "sprite/ecea2010-5bcf-4016-98de-b919c261c28c"
+              },
+              {
+                "asset": "d9321e60-47b2-4f42-99d5-601325164a6e",
+                "subAsset": "sprite/e533d1aa-1bef-4f40-a388-723d177309ae"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

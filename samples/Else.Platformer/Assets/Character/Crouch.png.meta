@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "733083c1-bcf2-522b-9d24-02a7bec95d6a",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "db4f2a87-bbe8-4766-afef-7c9c3ed28548",
+      "name": "Crouch_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "9c6efa5a-874e-4fa9-9c8d-a551dc81bc7e",
+      "name": "Crouch_01",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

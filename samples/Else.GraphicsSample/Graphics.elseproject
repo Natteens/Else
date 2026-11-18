@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Else Graphics Sample",
+  "assetRoot": "Assets",
+  "startupScene": "c37e4dfb-5d5a-43b4-895f-cc11b63eb94e",
+  "settings": {
+    "title": "Else Graphics Sample",
+    "width": 1280,
+    "height": 720,
+    "targetFPS": 60
+  }
+}

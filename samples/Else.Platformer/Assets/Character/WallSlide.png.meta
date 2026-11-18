@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "62305766-8b89-5ee8-a59b-f4a659fb6fa9",
+  "texture": {
+    "sampling": 0,
+    "pixelsPerUnit": 12,
+    "pivotX": 0.5,
+    "pivotY": 1
+  },
+  "sprites": [
+    {
+      "id": "834f3ffd-5b2c-4342-a50b-2e158be7e7ca",
+      "name": "WallSlide_00",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16
+      }
+    }
+  ]
+}

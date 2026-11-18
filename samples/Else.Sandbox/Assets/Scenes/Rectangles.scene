@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "3358bc4d-cd1e-4f54-9c02-0bead802e655",
+  "name": "Rectangle regression",
+  "objects": [
+    {
+      "id": "d62d2522-7505-452d-92ba-ab8678c884d4",
+      "name": "Player",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          160,
+          120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "8c28a56f-e53a-4b2d-9b0e-36b78ed24431",
+          "type": "Sandbox.PlayerController",
+          "enabled": true,
+          "values": {
+            "ResetPoint": "57a09b37-9186-4002-ba18-88f49ae0d921",
+            "Speed": 250,
+            "_size": [
+              48,
+              48
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "57a09b37-9186-4002-ba18-88f49ae0d921",
+      "name": "Reset Point",
+      "active": true,
+      "parent": null,
+      "transform": {
+        "position": [
+          160,
+          120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    }
+  ]
+}

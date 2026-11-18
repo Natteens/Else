@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Else Platformer",
+  "assetRoot": "Assets",
+  "startupScene": "191bc891-85c1-597c-9447-793ebb7d961f",
+  "input": "c4f7fa4f-f396-5908-9855-470af0d74a5c",
+  "inputNamespace": "Else.Platformer",
+  "settings": {
+    "title": "Else Platformer Playground",
+    "width": 1280,
+    "height": 720,
+    "targetFPS": 60
+  }
+}
