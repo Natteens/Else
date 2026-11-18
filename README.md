@@ -26,7 +26,8 @@ The engine is in active development. Its public API changes between versions, an
 | Raylib backend | Supported | Default backend. OpenGL 3.3 through GLFW. |
 | SDL_GPU backend | Experimental | Direct3D 12 and Vulkan. Custom sprite materials are available only here. |
 | Editor | Experimental | Avalonia scene editor. Not required by games. |
-| Aseprite import | Not implemented | Planned. The `.aseprite` file is kept as a source asset. |
+| Aseprite import | Implemented subset | Build-time import of RGBA documents with normal layers, raw, compressed and linked cels, and tags. Other features are rejected. See [the Aseprite manual](docs/manual/aseprite.md). |
+| Starter template | Implemented, repository-local | `dotnet new else` creates a standalone game project from a checkout. See [first game](docs/getting-started/first-game.md). |
 | Audio, UI, networking, 3D rendering | Not implemented | Outside the current scope. |
 
 ## Example
@@ -116,7 +117,8 @@ The CI workflow in `.github/workflows/ci.yml` builds and tests on Windows, Linux
 - The geometric `CharacterMotor2D` is not a Box2D body and does not appear in ordinary physics queries.
 - Physics and rendering have no visual interpolation yet.
 - Custom sprite materials exist only on SDL_GPU and are not persistent assets.
-- The Aseprite importer is not implemented.
+- The Aseprite importer supports only the subset listed in its manual. Groups, tilemaps, other blend modes, indexed color and tag repeat counts are rejected.
+- The starter template is installed from a repository checkout. Packages and external template sources are not published.
 
 ## Contributing
 
