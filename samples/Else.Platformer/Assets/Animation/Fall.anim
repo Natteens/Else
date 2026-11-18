@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Fall",
+  "duration": 0.1,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "e95f1389-e3bf-51ad-8faf-0a76cacd3412",
+            "subAsset": "sprite/bb392659-8c44-4555-8da5-65ead9a36d94"
+          }
+        }
+      ]
+    }
+  ]
+}

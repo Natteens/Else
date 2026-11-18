@@ -951,14 +951,15 @@
           "values": {
             "Motor": "9fea66a8-92ef-5f05-8a00-f3ed07b58643",
             "Visual": "da0e7ff1-e791-5175-8473-cc7abd1dbecd",
-            "Idle": {
-              "asset": "4282d2d3-5738-53d8-85ab-f4d2a2f48f8e",
-              "subAsset": "sprite/131defbe-c211-4317-a88e-8b3c8a287444"
-            },
-            "Crouched": {
-              "asset": "733083c1-bcf2-522b-9d24-02a7bec95d6a",
-              "subAsset": "sprite/db4f2a87-bbe8-4766-afef-7c9c3ed28548"
-            }
+                        "Animator": "b7c1e2a4-6f3d-4a9e-8c21-5d0e7f9a1b36",
+            "IdleClip": { "asset": "7ba0fed0-ad69-4b43-9845-c710b43197d7" },
+            "RunClip": { "asset": "10d8d682-4361-404c-9368-97f478344805" },
+            "JumpClip": { "asset": "fe4e74bf-4e97-4c58-8981-a4a12d67b509" },
+            "FallClip": { "asset": "890781e6-d08e-4490-a828-09d6ba669401" },
+            "CrouchClip": { "asset": "832a9139-fa94-4de9-857f-13822e3290a1" },
+            "CrouchWalkClip": { "asset": "67cf4354-9444-4950-9859-173867a8d27d" },
+            "DashClip": { "asset": "5cf0f9a7-90ad-469e-9616-dcab9e3045bf" },
+            "WallSlideClip": { "asset": "5292eb79-6526-4e80-a32b-cc32df12fd2e" }
           }
         }
       ]
@@ -993,6 +994,19 @@
           "enabled": true,
           "values": {
             "SortingOrder": 5
+          }
+        },
+        {
+          "id": "b7c1e2a4-6f3d-4a9e-8c21-5d0e7f9a1b36",
+          "type": "Else.AnimationPlayer",
+          "enabled": true,
+          "values": {
+            "_clip": null,
+            "_speed": 1,
+            "_weight": 1,
+            "_loop": true,
+            "_playOnAwake": false,
+            "_unscaledTime": false
           }
         }
       ]

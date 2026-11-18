@@ -6,8 +6,15 @@ public sealed class PlayerController : Component
 {
     public CharacterMotor2D Motor = null!;
     public SpriteRenderer Visual = null!;
-    public Sprite Idle = null!;
-    public Sprite Crouched = null!;
+    public AnimationPlayer Animator = null!;
+    public AnimationClip IdleClip = null!;
+    public AnimationClip RunClip = null!;
+    public AnimationClip JumpClip = null!;
+    public AnimationClip FallClip = null!;
+    public AnimationClip CrouchClip = null!;
+    public AnimationClip CrouchWalkClip = null!;
+    public AnimationClip DashClip = null!;
+    public AnimationClip WallSlideClip = null!;
     public float MoveSpeed = 6;
     public float Acceleration = 44;
     public float Deceleration = 52;
@@ -30,7 +37,7 @@ public sealed class PlayerController : Component
     private void Awake()
     {
         _spawn = Motor.Position;
-        Visual.Sprite = Idle;
+        SetClip(IdleClip);
     }
 
     private void FixedUpdate()
@@ -93,8 +100,36 @@ public sealed class PlayerController : Component
     {
         var local = Visual.Transform.Position;
         Visual.Transform.Position = local with { Y = -Motor.CurrentHeight * .5f };
-        Visual.Sprite = Motor.CurrentHeight < Motor.Height ? Crouched : Idle;
         Visual.FlipX = _facing < 0;
         Visual.Tint = Motor.OverlapSensors(_sensors).Count > 0 ? new(170, 255, 227) : new(255, 255, 255);
+        SetClip(ChooseClip());
+    }
+
+    /// <summary>Chooses the animation for the current gameplay state. The animation player only plays the chosen clip.</summary>
+    private AnimationClip ChooseClip()
+    {
+        bool crouched = Motor.CurrentHeight < Motor.Height;
+        bool moving = MathF.Abs(Motor.Velocity.X) > .3f;
+        float move = Input.Player.Move.X;
+        if (_dash > 0)
+            return DashClip;
+        if (!Motor.IsGrounded)
+        {
+            if (move * Motor.WallNormal.X < -.2f)
+                return WallSlideClip;
+            return Motor.Velocity.Y > 0 ? JumpClip : FallClip;
+        }
+        if (crouched)
+            return moving ? CrouchWalkClip : CrouchClip;
+        return moving ? RunClip : IdleClip;
+    }
+
+    /// <summary>Assigns a clip only when it changes, so a looping clip keeps its phase while the state holds.</summary>
+    private void SetClip(AnimationClip clip)
+    {
+        if (Animator.Clip == clip)
+            return;
+        Animator.Clip = clip;
+        Animator.Play();
     }
 }

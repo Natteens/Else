@@ -69,6 +69,7 @@ internal sealed record RuntimeProject(GameProject Project, AssetEntry[] Entries,
         var registry = new ComponentRegistry(assets);
         registry.RegisterGraphics();
         registry.RegisterPhysics();
+        registry.RegisterAnimation();
         registry.Discover(assemblies);
         InputAsset? controls = project.Input is { } input ? assets.LoadInput(input) : null;
         var scene = SceneSerializer.Load(assets.GetPath(project.StartupScene, AssetKind.Scene), registry);

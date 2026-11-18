@@ -128,6 +128,7 @@ internal sealed class EditorProject : IDisposable
         var id = scene ?? settings.StartupScene;
         var document = new SceneDocument(assets.GetPath(id, AssetKind.Scene), id, registry);
         registry.RegisterGraphics();
+        registry.RegisterAnimation();
         GameplayMetadataContext? context = null;
         string? warning = null;
         if (assemblyPath is not null)

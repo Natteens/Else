@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Crouch",
+  "duration": 0.4,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "733083c1-bcf2-522b-9d24-02a7bec95d6a",
+            "subAsset": "sprite/db4f2a87-bbe8-4766-afef-7c9c3ed28548"
+          }
+        },
+        {
+          "time": 0.2,
+          "value": {
+            "asset": "733083c1-bcf2-522b-9d24-02a7bec95d6a",
+            "subAsset": "sprite/9c6efa5a-874e-4fa9-9c8d-a551dc81bc7e"
+          }
+        }
+      ]
+    }
+  ]
+}

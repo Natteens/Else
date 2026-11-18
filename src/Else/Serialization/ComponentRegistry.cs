@@ -27,6 +27,8 @@ public sealed class ComponentRegistry
         Register<SpriteRenderer>("Else.SpriteRenderer");
     }
 
+    internal void RegisterAnimation() => Register<AnimationPlayer>("Else.AnimationPlayer");
+
     internal void RegisterPhysics()
     {
         Register<Rigidbody2D>("Else.Rigidbody2D");

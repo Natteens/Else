@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "Idle",
+  "duration": 1,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "4282d2d3-5738-53d8-85ab-f4d2a2f48f8e",
+            "subAsset": "sprite/131defbe-c211-4317-a88e-8b3c8a287444"
+          }
+        }
+      ]
+    }
+  ]
+}
