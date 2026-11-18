@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "Jump",
+  "duration": 0.59999996,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/68e72ce0-4eab-4e1f-9163-81b732530bd9"
+          }
+        },
+        {
+          "time": 0.12,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/0f7747ad-b082-413e-871c-df4e026f73bc"
+          }
+        },
+        {
+          "time": 0.24,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/46974a13-66f2-4178-abbd-3d20e7607e44"
+          }
+        },
+        {
+          "time": 0.35999998,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/8b22923a-0381-4e3e-9497-ed048893b4a9"
+          }
+        },
+        {
+          "time": 0.48,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/764a7501-7005-4337-83fd-77167632d81d"
+          }
+        }
+      ]
+    }
+  ]
+}

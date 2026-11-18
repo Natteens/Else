@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "JumpTurn",
+  "duration": 0.17999999,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/5e8616da-054a-451b-a0f9-f0be141d76f3"
+          }
+        },
+        {
+          "time": 0.12,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/389425bd-6807-48eb-9b2c-b9c4898cbc2d"
+          }
+        }
+      ]
+    }
+  ]
+}

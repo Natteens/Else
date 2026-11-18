@@ -18,10 +18,15 @@ acceleration, deceleration and wall sliding in sample code. Generated input
 edges are read in fixed updates, so a frame without a fixed step does not
 lose a press. A press is consumed by one fixed pass.
 
-The scene references the persistent `Idle_00` and `Crouch_00` regions from
-the existing RGBA sheets. Both use the original nearest sampling and
-bottom-edge anchor. Eight persistent regions from the run sheet form a
-static gallery above the crouch passage.
+The character's animation states come from `Character.aseprite`. Its tags
+are imported as persistent clips: `Character.aseprite.Idle`, `Run`, `Jump`,
+`Crouch`, `CrouchSneak` (crouch walk), `Dash` and `WallSlide`. The fall state
+keeps the manual `Animation/Fall.anim` clip, because the source has no
+falling tag. The derived `Character.aseprite.png` sheet uses the same nearest
+sampling and bottom-edge anchor as the manual sheets. The manual sheets and
+clips are kept, and only `Fall.anim` is still referenced by the scene. Eight
+persistent regions from the run sheet form a static gallery above the crouch
+passage.
 The terrain uses a white pixel texture tinted by authored colors. The
 character and terrain render with or without the debug overlay.
 The [asset notice](Assets/Character/NOTICE.md) documents the art provenance.

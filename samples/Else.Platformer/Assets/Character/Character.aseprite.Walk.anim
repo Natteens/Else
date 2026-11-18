@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "name": "Walk",
+  "duration": 0.96,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/12f9dfb7-790f-4362-9e06-d54ea38540a7"
+          }
+        },
+        {
+          "time": 0.12,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/b0b70cc1-f7df-4794-9794-7a252c6cb998"
+          }
+        },
+        {
+          "time": 0.24,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/ae4f2a08-c897-4411-8693-54932ab7ef95"
+          }
+        },
+        {
+          "time": 0.35999998,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/6ff51796-7828-4e75-b569-63d3ddb51d21"
+          }
+        },
+        {
+          "time": 0.48,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/8c716bde-e1af-4d7b-93f4-321eb4fe931b"
+          }
+        },
+        {
+          "time": 0.59999996,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/8bfa895a-ac31-4991-bb2f-d6a879b4777c"
+          }
+        },
+        {
+          "time": 0.71999997,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/f4cc115a-b043-46d5-952e-32149beb52a7"
+          }
+        },
+        {
+          "time": 0.84,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/b4c9c3c5-bf93-409e-82ea-d458fed4b7b1"
+          }
+        }
+      ]
+    }
+  ]
+}

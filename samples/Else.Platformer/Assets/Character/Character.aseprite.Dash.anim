@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Dash",
+  "duration": 0.12,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/f1ebc4be-06d5-415f-9b60-2021db03cc01"
+          }
+        },
+        {
+          "time": 0.06,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/76725a12-a971-4fb7-b8d5-5ff921f98a39"
+          }
+        }
+      ]
+    }
+  ]
+}

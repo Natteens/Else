@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "WallSlide",
+  "duration": 0.12,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/9121a0d4-3900-4a9b-988c-21aa377bea7d"
+          }
+        }
+      ]
+    }
+  ]
+}

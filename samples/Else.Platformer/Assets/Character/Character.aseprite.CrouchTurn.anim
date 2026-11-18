@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "CrouchTurn",
+  "duration": 0.32,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/56d0e3cd-fb16-4281-a09f-7457284a3f8c"
+          }
+        },
+        {
+          "time": 0.08,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/62348818-3d70-416a-9901-4344ebaf1f22"
+          }
+        },
+        {
+          "time": 0.16,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/852e510b-b34f-48d2-839c-9d93c71024a9"
+          }
+        },
+        {
+          "time": 0.24,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/af4eb7a1-762a-4b35-ba47-fe17e063446b"
+          }
+        }
+      ]
+    }
+  ]
+}

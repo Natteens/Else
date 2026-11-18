@@ -1,0 +1,542 @@
+{
+    "version":  1,
+    "id":  "69bff6a6-866f-441e-8d55-a66cd2125167",
+    "texture":  {
+                    "sampling":  0,
+                    "pixelsPerUnit":  12,
+                    "pivotX":  0.5,
+                    "pivotY":  1
+                },
+    "sprites":  [
+                    {
+                        "id":  "95ec9325-09d9-4916-87ae-dd017aed563c",
+                        "name":  "Idle_00",
+                        "rect":  {
+                                     "x":  0,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "12f9dfb7-790f-4362-9e06-d54ea38540a7",
+                        "name":  "Walk_00",
+                        "rect":  {
+                                     "x":  16,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "b0b70cc1-f7df-4794-9794-7a252c6cb998",
+                        "name":  "Walk_01",
+                        "rect":  {
+                                     "x":  32,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "ae4f2a08-c897-4411-8693-54932ab7ef95",
+                        "name":  "Walk_02",
+                        "rect":  {
+                                     "x":  48,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "6ff51796-7828-4e75-b569-63d3ddb51d21",
+                        "name":  "Walk_03",
+                        "rect":  {
+                                     "x":  64,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "8c716bde-e1af-4d7b-93f4-321eb4fe931b",
+                        "name":  "Walk_04",
+                        "rect":  {
+                                     "x":  80,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "8bfa895a-ac31-4991-bb2f-d6a879b4777c",
+                        "name":  "Walk_05",
+                        "rect":  {
+                                     "x":  96,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "f4cc115a-b043-46d5-952e-32149beb52a7",
+                        "name":  "Walk_06",
+                        "rect":  {
+                                     "x":  112,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "b4c9c3c5-bf93-409e-82ea-d458fed4b7b1",
+                        "name":  "Walk_07",
+                        "rect":  {
+                                     "x":  128,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "c8e2dbcc-28c9-40a5-a687-f92d82a53be2",
+                        "name":  "Jog_00",
+                        "rect":  {
+                                     "x":  144,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "028f42f5-dc5a-4c1b-9ac6-09e896baddb3",
+                        "name":  "Jog_01",
+                        "rect":  {
+                                     "x":  160,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "ecd58b5a-93bf-475f-b180-7dcbf07b3e0c",
+                        "name":  "Jog_02",
+                        "rect":  {
+                                     "x":  176,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "38e32909-fdac-44dd-8310-c58e9d9d8b88",
+                        "name":  "Jog_03",
+                        "rect":  {
+                                     "x":  192,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "f28f402b-d309-47ff-bd9c-5cddeb4e1e3d",
+                        "name":  "Jog_04",
+                        "rect":  {
+                                     "x":  208,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "e0848865-4d0a-44ca-bbdb-45da6de5207c",
+                        "name":  "Jog_05",
+                        "rect":  {
+                                     "x":  224,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "95194ef2-a2fb-44cd-93a4-1e68bfea032c",
+                        "name":  "Jog_06",
+                        "rect":  {
+                                     "x":  240,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "533799f0-6a45-410a-b521-68803b289ada",
+                        "name":  "Jog_07",
+                        "rect":  {
+                                     "x":  256,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "70fd94f9-33c9-4bd2-80be-2ab3db1bf3ac",
+                        "name":  "RunTurn_00",
+                        "rect":  {
+                                     "x":  272,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "b9bece7c-3a38-44d2-b0b9-e0dab706bd20",
+                        "name":  "RunTurn_01",
+                        "rect":  {
+                                     "x":  288,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "91d79641-baed-4dd8-861c-a1ef2594676e",
+                        "name":  "RunTurn_02",
+                        "rect":  {
+                                     "x":  304,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "56b39058-fd5d-4e0a-b28f-eb615aaab59e",
+                        "name":  "RunTurn_03",
+                        "rect":  {
+                                     "x":  320,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "131527a0-75d5-4f15-8828-4d6bd9cf9395",
+                        "name":  "Run_00",
+                        "rect":  {
+                                     "x":  336,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "5fa21ef7-4924-41a1-bcd4-cf26813044d2",
+                        "name":  "Run_01",
+                        "rect":  {
+                                     "x":  352,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "cfdc5305-3713-4c22-8465-0c94ad8baf60",
+                        "name":  "Run_02",
+                        "rect":  {
+                                     "x":  368,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "777a370e-bc04-445b-ba66-f1f9845c195b",
+                        "name":  "Run_03",
+                        "rect":  {
+                                     "x":  384,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "08f7e958-82b8-448d-82eb-1c4690cd6271",
+                        "name":  "Run_04",
+                        "rect":  {
+                                     "x":  400,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "16db2f90-0d06-4cd2-a892-a4ae6a554ae8",
+                        "name":  "Run_05",
+                        "rect":  {
+                                     "x":  416,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "2e8a1910-a7da-45a6-b80a-7be744a25882",
+                        "name":  "Run_06",
+                        "rect":  {
+                                     "x":  432,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "cd69f967-2741-4664-8ed5-e531f88489d3",
+                        "name":  "Run_07",
+                        "rect":  {
+                                     "x":  448,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "f1ebc4be-06d5-415f-9b60-2021db03cc01",
+                        "name":  "Dash_00",
+                        "rect":  {
+                                     "x":  464,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "76725a12-a971-4fb7-b8d5-5ff921f98a39",
+                        "name":  "Dash_01",
+                        "rect":  {
+                                     "x":  480,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "5e8616da-054a-451b-a0f9-f0be141d76f3",
+                        "name":  "JumpTurn_00",
+                        "rect":  {
+                                     "x":  496,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "389425bd-6807-48eb-9b2c-b9c4898cbc2d",
+                        "name":  "JumpTurn_01",
+                        "rect":  {
+                                     "x":  512,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "68e72ce0-4eab-4e1f-9163-81b732530bd9",
+                        "name":  "Jump_00",
+                        "rect":  {
+                                     "x":  528,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "0f7747ad-b082-413e-871c-df4e026f73bc",
+                        "name":  "Jump_01",
+                        "rect":  {
+                                     "x":  544,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "46974a13-66f2-4178-abbd-3d20e7607e44",
+                        "name":  "Jump_02",
+                        "rect":  {
+                                     "x":  560,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "8b22923a-0381-4e3e-9497-ed048893b4a9",
+                        "name":  "Jump_03",
+                        "rect":  {
+                                     "x":  576,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "764a7501-7005-4337-83fd-77167632d81d",
+                        "name":  "Jump_04",
+                        "rect":  {
+                                     "x":  592,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "9121a0d4-3900-4a9b-988c-21aa377bea7d",
+                        "name":  "WallSlide_00",
+                        "rect":  {
+                                     "x":  608,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "7f0287aa-7e6b-4f44-bfad-eaa1d2d2a3a0",
+                        "name":  "Crouch_00",
+                        "rect":  {
+                                     "x":  624,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "3355ecfa-5e2f-4b8d-88be-1951d47acc51",
+                        "name":  "Crouch_01",
+                        "rect":  {
+                                     "x":  640,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "56d0e3cd-fb16-4281-a09f-7457284a3f8c",
+                        "name":  "CrouchTurn_00",
+                        "rect":  {
+                                     "x":  656,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "62348818-3d70-416a-9901-4344ebaf1f22",
+                        "name":  "CrouchTurn_01",
+                        "rect":  {
+                                     "x":  672,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "852e510b-b34f-48d2-839c-9d93c71024a9",
+                        "name":  "CrouchTurn_02",
+                        "rect":  {
+                                     "x":  688,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "af4eb7a1-762a-4b35-ba47-fe17e063446b",
+                        "name":  "CrouchTurn_03",
+                        "rect":  {
+                                     "x":  704,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "091387f4-bea6-4527-8a89-9d55b4ccd1fe",
+                        "name":  "CrouchSneak_00",
+                        "rect":  {
+                                     "x":  720,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "e3c02b32-7068-4e02-9001-f2baec144f2a",
+                        "name":  "CrouchSneak_01",
+                        "rect":  {
+                                     "x":  736,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "ccc3c672-6937-4975-84dc-47c40cc267b3",
+                        "name":  "CrouchSneak_02",
+                        "rect":  {
+                                     "x":  752,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "74e8bff2-b13b-4fd0-8cc6-3708a481da76",
+                        "name":  "CrouchSneak_03",
+                        "rect":  {
+                                     "x":  768,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "f23899f9-3041-43eb-a040-58b4f5472a82",
+                        "name":  "CrouchSneak_04",
+                        "rect":  {
+                                     "x":  784,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "4cb0ad83-a27f-4652-939a-62cb2eb42af1",
+                        "name":  "CrouchSneak_05",
+                        "rect":  {
+                                     "x":  800,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "6c057555-29b7-4d80-abe5-bc164b0e3c27",
+                        "name":  "CrouchSneak_06",
+                        "rect":  {
+                                     "x":  816,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    },
+                    {
+                        "id":  "524960fc-2ec0-47e5-b679-41744eb8e18e",
+                        "name":  "CrouchSneak_07",
+                        "rect":  {
+                                     "x":  832,
+                                     "y":  0,
+                                     "width":  16,
+                                     "height":  16
+                                 }
+                    }
+                ]
+}

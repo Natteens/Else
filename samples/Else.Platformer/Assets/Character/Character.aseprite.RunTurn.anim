@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "RunTurn",
+  "duration": 0.24,
+  "tracks": [
+    {
+      "target": "",
+      "component": "Else.SpriteRenderer",
+      "member": "Sprite",
+      "kind": "sprite",
+      "keys": [
+        {
+          "time": 0,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/70fd94f9-33c9-4bd2-80be-2ab3db1bf3ac"
+          }
+        },
+        {
+          "time": 0.06,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/b9bece7c-3a38-44d2-b0b9-e0dab706bd20"
+          }
+        },
+        {
+          "time": 0.12,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/91d79641-baed-4dd8-861c-a1ef2594676e"
+          }
+        },
+        {
+          "time": 0.17999999,
+          "value": {
+            "asset": "69bff6a6-866f-441e-8d55-a66cd2125167",
+            "subAsset": "sprite/56b39058-fd5d-4e0a-b28f-eb615aaab59e"
+          }
+        }
+      ]
+    }
+  ]
+}
