@@ -30,7 +30,7 @@ For a Sprite Renderer's **Sprite** field, choose an indexed PNG's sprite. Textur
 - **Ctrl+S** saves the source scene. An asterisk and the status bar indicate unsaved changes. Undoing or redoing to the saved revision clears the indicator.
 - **File > Save as** writes a new `.scene` and sidecar inside the existing asset root, then switches the editor to that copy. It gives the scene a new ID and keeps the IDs of its objects and components. The project's startup scene setting still points to the original asset.
 - If the file changed on disk, choose **Reload**, **Overwrite** or **Cancel**. Leaving a dirty scene prompts you to save, discard or cancel.
-- Use **File > Open scene** to reopen an indexed scene. To run the saved startup scene, rebuild and run the usual [standalone game project](first-game.md#run-the-game).
+- Use **File > Open scene** to reopen an indexed scene. To run the saved startup scene, rebuild and run the usual [standalone game project](first-game.md#create-the-project).
 
 Middle- or right-drag to pan the viewport, scroll to zoom, press **F** to frame a selected sprite and press **Home** to reset the view. The viewport camera is editor state, so navigating has no effect on the saved scene.
 

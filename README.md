@@ -70,7 +70,16 @@ The Platformer controls are **A**/**D** to move, **Space** to jump, **S** to cro
 
 ## Start a game
 
-Follow [Write your first game](docs/getting-started/first-game.md). It starts from the Sandbox project and adds one component. The [project manual](docs/manual/projects.md) describes game projects, asset roots and the build integration.
+Install the starter template from a checkout of this repository, then create a project in any folder:
+
+```bash
+dotnet new install templates/Else.Game
+dotnet new else -n MyGame -o ~/games/MyGame --ElseRepository /path/to/Else
+cd ~/games/MyGame
+dotnet run
+```
+
+[Write your first game](docs/getting-started/first-game.md) explains the generated files and adds a component. The [project manual](docs/manual/projects.md) describes game projects, asset roots and the build integration.
 
 ## Samples
 

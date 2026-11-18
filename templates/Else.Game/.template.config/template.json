@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Else",
+  "classifications": [ "Game", "Else" ],
+  "identity": "Else.Game.Starter",
+  "name": "Else game starter",
+  "shortName": "else",
+  "sourceName": "ElseGame",
+  "preferNameDirectory": true,
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": {
+    "ElseRepository": {
+      "type": "parameter",
+      "datatype": "text",
+      "isRequired": true,
+      "replaces": "__ELSE_REPOSITORY__",
+      "description": "Path to a checkout of the Else repository, the folder that contains src/Else."
+    },
+    "SceneId": { "type": "generated", "generator": "guid", "replaces": "5b7e0a10-0000-4000-8000-000000000001", "parameters": { "defaultFormat": "d" } },
+    "CameraObjectId": { "type": "generated", "generator": "guid", "replaces": "5b7e0a10-0000-4000-8000-000000000002", "parameters": { "defaultFormat": "d" } },
+    "CameraId": { "type": "generated", "generator": "guid", "replaces": "5b7e0a10-0000-4000-8000-000000000003", "parameters": { "defaultFormat": "d" } },
+    "SpinnerObjectId": { "type": "generated", "generator": "guid", "replaces": "5b7e0a10-0000-4000-8000-000000000004", "parameters": { "defaultFormat": "d" } },
+    "SpinnerId": { "type": "generated", "generator": "guid", "replaces": "5b7e0a10-0000-4000-8000-000000000005", "parameters": { "defaultFormat": "d" } },
+    "ScenesFolderId": { "type": "generated", "generator": "guid", "replaces": "5b7e0a10-0000-4000-8000-000000000006", "parameters": { "defaultFormat": "d" } }
+  }
+}

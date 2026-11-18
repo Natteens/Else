@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "ElseGame",
+  "assetRoot": "Assets",
+  "startupScene": "5b7e0a10-0000-4000-8000-000000000001",
+  "settings": {
+    "title": "ElseGame",
+    "width": 1280,
+    "height": 720,
+    "targetFPS": 60
+  }
+}

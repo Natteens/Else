@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ElseRepository>__ELSE_REPOSITORY__</ElseRepository>
+    <ElseProjectFile>$(MSBuildProjectDirectory)/ElseGame.elseproject</ElseProjectFile>
+    <ElseProjectTool>$(ElseRepository)/src/Else.ProjectTool/bin/$(Configuration)/net10.0/Else.ProjectTool.dll</ElseProjectTool>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(ElseRepository)/src/Else/Else.csproj" />
+    <ProjectReference Include="$(ElseRepository)/src/Else.ProjectTool/Else.ProjectTool.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <Import Project="$(ElseRepository)/src/Else.ProjectTool/Else.Project.targets" />
+</Project>

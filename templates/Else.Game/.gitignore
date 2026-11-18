@@ -1,0 +1,12 @@
+# Build output and generated runtime content
+bin/
+obj/
+
+# IDE state
+.idea/
+.vs/
+*.user
+*.suo
+
+# Local tooling
+.env
