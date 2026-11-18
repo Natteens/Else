@@ -131,8 +131,8 @@ internal static class AnimationValues
 
     internal static void CheckSupported(Type type)
     {
-        if (!IsContinuous(type) && type != typeof(bool) && type != typeof(AssetReference))
-            throw new ArgumentException($"Animation tracks do not support '{type}'. Supported types are float, Vector2, Vector3, Quaternion, Color32, bool and sprite references.");
+        if (!IsContinuous(type) && type != typeof(bool) && type != typeof(AssetReference) && type != typeof(Sprite))
+            throw new ArgumentException($"Animation tracks do not support '{type}'. Supported types are float, Vector2, Vector3, Quaternion, Color32, bool, persistent sprite references and runtime sprites.");
     }
 
     internal static bool IsValid<T>(T value)
@@ -142,6 +142,7 @@ internal static class AnimationValues
         if (value is Vector3 vector3) return float.IsFinite(vector3.X) && float.IsFinite(vector3.Y) && float.IsFinite(vector3.Z);
         if (value is Quaternion quaternion) return float.IsFinite(quaternion.X) && float.IsFinite(quaternion.Y) && float.IsFinite(quaternion.Z) && float.IsFinite(quaternion.W);
         if (value is AssetReference reference) return !reference.Id.IsEmpty && reference.SubAsset is not null && SpriteRegion.IsSpriteKey(reference.SubAsset);
+        if (typeof(T) == typeof(Sprite)) return value is not null;
         return true;
     }
 

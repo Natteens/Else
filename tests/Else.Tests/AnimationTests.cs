@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using Xunit;
 
 namespace Else.Tests;
@@ -372,6 +373,159 @@ public sealed class AnimationTests : IDisposable
         Assert.Equal(id, loadedPlayer.Clip!.Id);
     }
 
+    [Fact]
+    public void ExternalWriteDuringPlaybackIsKeptWhenThePlayerStops()
+    {
+        var (_, _, player, target) = Setup(Constant(10));
+        player.Play();
+        player.Advance(.1f, 1);
+        target.Value = 42;
+        player.Stop();
+        Assert.Equal(42f, target.Value);
+    }
+
+    [Fact]
+    public void UpdateOrderDecidesWhichWeightedContributionWinsAndRestoresTheBase()
+    {
+        using var world = new World();
+        var obj = world.CreateGameObject("Actor");
+        var target = obj.AddComponent(new Target());
+        var one = obj.AddComponent(new AnimationPlayer { Clip = Constant(10), Weight = 1 });
+        var two = obj.AddComponent(new AnimationPlayer { Clip = Constant(20), Weight = .5f });
+
+        one.Play();
+        two.Play();
+        one.Advance(.1f, 1);
+        two.Advance(.1f, 1);
+        Assert.Equal(15f, target.Value, 4);
+        one.Stop();
+        two.Stop();
+        Assert.Equal(5f, target.Value, 4);
+
+        two.Play();
+        one.Play();
+        two.Advance(.1f, 2);
+        one.Advance(.1f, 2);
+        Assert.Equal(10f, target.Value, 4);
+        one.Stop();
+        two.Stop();
+        Assert.Equal(5f, target.Value, 4);
+    }
+
+    [Fact]
+    public void ChangingTheClipDuringPlaybackRestoresTheTargetAndStops()
+    {
+        var (_, _, player, target) = Setup(Constant(10));
+        player.Play();
+        player.Advance(.1f, 1);
+        Assert.Equal(10f, target.Value);
+
+        player.Clip = Constant(20);
+
+        Assert.Equal(5f, target.Value);
+        Assert.Equal(AnimationPlaybackState.Stopped, player.State);
+    }
+
+    [Fact]
+    public void DisablingRestoresTheTargetAndReEnablingResumesFromTheSameTime()
+    {
+        var (_, obj, player, target) = Setup(Ramp(1));
+        player.Play();
+        player.Advance(.3f, 1);
+
+        obj.Active = false;
+        Assert.Equal(5f, target.Value);
+        Assert.Equal(.3f, player.PlaybackTime, 4);
+
+        obj.Active = true;
+        player.Advance(.2f, 2);
+        Assert.Equal(.5f, player.PlaybackTime, 4);
+        Assert.Equal(.5f, target.Value, 4);
+    }
+
+    [Fact]
+    public void ComponentAndMemberAliasesResolveRenamedTargets()
+    {
+        using var world = new World();
+        var obj = world.CreateGameObject("Actor");
+        var aliased = obj.AddComponent(new AliasedTarget());
+        var renamed = obj.AddComponent(new Renamed());
+        var clip = new AnimationClip("Old names", 1,
+            [
+                new AnimationTrack<float>("", "Else.Tests.AnimationTests+FormerTarget", "Value", [new(0, 3f), new(1, 3f)]),
+                new AnimationTrack<float>("", "Else.Tests.AnimationTests+Renamed", "Legacy", [new(0, 7f), new(1, 7f)]),
+            ]);
+        var player = obj.AddComponent(new AnimationPlayer { Clip = clip });
+        player.Play();
+        player.Advance(.1f, 1);
+        Assert.Equal(3f, aliased.Value);
+        Assert.Equal(7f, renamed.Amount);
+    }
+
+    [Fact]
+    public void MissingComponentDiagnosticListsWhatIsAttached()
+    {
+        var (_, _, player, _) = Setup(new AnimationClip("Missing component", 1,
+            [new AnimationTrack<float>("", "Else.Nope", "Value", [new(0, 1f), new(1, 2f)])]));
+        var error = Assert.Throws<InvalidOperationException>(() => player.Play());
+        Assert.Contains("attached components are", error.Message);
+        Assert.Contains(typeof(Target).FullName!, error.Message);
+    }
+
+    [Fact]
+    public void RestartRewindsAndFiresTheStartEventsAgain()
+    {
+        var (_, _, player, _) = Setup(Events(1f, ("start", 0f), ("end", 1f)));
+        var fired = new List<string>();
+        player.EventRaised += item => fired.Add(item.Name);
+        player.Loop = false;
+        player.Play();
+        player.Advance(1.5f, 1);
+        Assert.Equal(AnimationPlaybackState.Completed, player.State);
+
+        player.Restart();
+        Assert.Equal(AnimationPlaybackState.Playing, player.State);
+        Assert.Equal(0, player.PlaybackTime);
+        player.Advance(.1f, 2);
+
+        Assert.Equal(new[] { "start", "end", "start" }, fired);
+    }
+
+    [Fact]
+    public void PlayWithAClipSwitchesToItAndContinuesWhenItIsAlreadyPlaying()
+    {
+        var (_, _, player, target) = Setup(Constant(10));
+        var second = Constant(20);
+        player.Play(second);
+        player.Advance(.1f, 1);
+        Assert.Equal(20f, target.Value);
+
+        player.Play(second);
+        Assert.Equal(.1f, player.PlaybackTime, 4);
+    }
+
+    [Fact]
+    public void RuntimeSpriteTracksWriteSpritesWithoutAProjectAndCannotBeSaved()
+    {
+        using var world = new World();
+        var obj = world.CreateGameObject("Actor");
+        var renderer = obj.AddComponent(new SpriteRenderer());
+        var first = (Sprite)RuntimeHelpers.GetUninitializedObject(typeof(Sprite));
+        var second = (Sprite)RuntimeHelpers.GetUninitializedObject(typeof(Sprite));
+        var clip = new AnimationClip("Procedural", 2,
+            [new AnimationTrack<Sprite>("", typeof(SpriteRenderer).FullName!, "Sprite", [new(0, first), new(1, second)])]);
+        var player = obj.AddComponent(new AnimationPlayer { Clip = clip });
+
+        player.Play();
+        player.Advance(.5f, 1);
+        Assert.Same(first, renderer.Sprite);
+        player.Advance(1f, 2);
+        Assert.Same(second, renderer.Sprite);
+        player.Stop();
+        Assert.Null(renderer.Sprite);
+        Assert.Throws<InvalidOperationException>(() => clip.Save(Path.Combine(_directory.FullName, "Procedural.anim")));
+    }
+
     public void Dispose() => _directory.Delete(recursive: true);
 
     private static (World World, GameObject Object, AnimationPlayer Player, Target Target) Setup(AnimationClip clip)
@@ -394,6 +548,18 @@ public sealed class AnimationTests : IDisposable
 
     private static AnimationClip Events(float duration, params (string Name, float Time)[] items) =>
         new("Events", duration, [], items.Select(item => new AnimationEvent(item.Time, item.Name)));
+
+    [ComponentType("Else.Tests.AnimationTests+AliasedTarget", "Else.Tests.AnimationTests+FormerTarget")]
+    public sealed class AliasedTarget : Component
+    {
+        public float Value;
+    }
+
+    public sealed class Renamed : Component
+    {
+        [FormerlySerializedAs("Legacy")]
+        public float Amount;
+    }
 
     /// <summary>A component with members that animation tests write.</summary>
     public sealed class Target : Component

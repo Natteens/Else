@@ -136,6 +136,8 @@ internal static class AnimationClipFile
             case AnimationTrack<AssetReference> typed:
                 WriteKeys(keys, typed, value => new JsonObject { ["asset"] = value.Id.ToString(), ["subAsset"] = value.SubAsset });
                 break;
+            case AnimationTrack<Sprite>:
+                throw new InvalidOperationException("Runtime sprite tracks have no persistent identity and cannot be saved. Use a sprite reference from a project asset.");
             default: throw new InvalidOperationException($"Unsupported track type {track.GetType()}.");
         }
         node["keys"] = keys;

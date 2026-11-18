@@ -16,6 +16,8 @@ internal sealed class AnimationBlendTarget<T>
     private long _frame = long.MinValue;
     private bool _mixedThisFrame;
     private int _owners;
+    private T _lastWritten = default!;
+    private bool _wrote;
 
     public AnimationBlendTarget(Func<T> get, Action<T> set, bool continuous)
     {
@@ -33,12 +35,16 @@ internal sealed class AnimationBlendTarget<T>
             _base = _get();
     }
 
+    /// <summary>Releases one owner. The last owner restores the base value unless gameplay changed the member since the last animation write.</summary>
     public void Release()
     {
         if (_owners == 0)
             return;
-        if (--_owners == 0)
+        if (--_owners > 0)
+            return;
+        if (_wrote && EqualityComparer<T>.Default.Equals(_get(), _lastWritten))
             _set(_base);
+        _wrote = false;
     }
 
     public void Contribute(T value, float weight, long frame)
@@ -46,7 +52,7 @@ internal sealed class AnimationBlendTarget<T>
         if (!_continuous)
         {
             if (weight > 0)
-                _set(value);
+                Write(value);
             return;
         }
         if (_frame != frame)
@@ -56,7 +62,14 @@ internal sealed class AnimationBlendTarget<T>
         }
         _mixed = AnimationValues.Lerp(_mixedThisFrame ? _mixed : _base, value, weight);
         _mixedThisFrame = true;
-        _set(_mixed);
+        Write(_mixed);
+    }
+
+    private void Write(T value)
+    {
+        _lastWritten = value;
+        _wrote = true;
+        _set(value);
     }
 }
 

@@ -150,6 +150,29 @@ public sealed class AnimationPlayer : Component
         EnsureBound();
     }
 
+    /// <summary>Starts the assigned clip from zero, even when it is already playing.</summary>
+    /// <exception cref="InvalidOperationException">No clip is assigned.</exception>
+    public void Restart()
+    {
+        if (_clip is null)
+            throw new InvalidOperationException("Assign a clip before restarting an animation.");
+        _time = 0;
+        _pending = true;
+        _state = AnimationPlaybackState.Playing;
+        _version++;
+        EnsureBound();
+    }
+
+    /// <summary>Assigns a clip and plays it. Calling it with the clip that is already assigned resumes or continues playback without a rewind.</summary>
+    /// <param name="clip">The clip to play.</param>
+    public void Play(AnimationClip clip)
+    {
+        ArgumentNullException.ThrowIfNull(clip);
+        if (!ReferenceEquals(clip, _clip))
+            Clip = clip;
+        Play();
+    }
+
     /// <summary>Holds the current pose. Does nothing unless the player is playing.</summary>
     public void Pause()
     {
@@ -384,6 +407,7 @@ public sealed class AnimationPlayer : Component
             AnimationTrack<Quaternion> typed => Value(typed, target, member),
             AnimationTrack<Color32> typed => Value(typed, target, member),
             AnimationTrack<bool> typed => Value(typed, target, member),
+            AnimationTrack<Sprite> typed => Value(typed, target, member),
             _ => throw Fail(track, "the track type is not supported")
         };
     }
@@ -416,25 +440,53 @@ public sealed class AnimationPlayer : Component
         if (track.ComponentType == "Transform")
             return (current.Transform, typeof(Transform));
         foreach (var component in current.Components)
-            if (component.GetType().FullName == track.ComponentType)
+            if (ComponentNamed(component.GetType(), track.ComponentType))
                 return (component, component.GetType());
-        throw Fail(track, $"component '{track.ComponentType}' is not attached to '{current.Name}'");
+        string attached = current.Components.Count == 0
+            ? "none"
+            : string.Join(", ", current.Components.Select(component => component.GetType().FullName));
+        throw Fail(track, $"component '{track.ComponentType}' is not attached to '{current.Name}'; attached components are: {attached}");
     }
 
     private MemberInfo ResolveMember(AnimationTrack track, Type type)
     {
         const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
-        var property = type.GetProperty(track.Member, flags);
+        string name = MemberName(type, track.Member);
+        var property = type.GetProperty(name, flags);
         if (property is not null)
         {
             if (!property.CanRead || !property.CanWrite || property.GetIndexParameters().Length != 0)
                 throw Fail(track, $"'{type.Name}.{track.Member}' must be a readable and writable property");
             return property;
         }
-        var field = type.GetField(track.Member, flags);
+        var field = type.GetField(name, flags);
         if (field is not null && !field.IsInitOnly)
             return field;
         throw Fail(track, $"'{type.Name}' has no public writable member '{track.Member}'");
+    }
+
+    /// <summary>Whether a component type answers to a track's component name: its CLR full name, its <see cref="ComponentTypeAttribute"/> id, or an alias.</summary>
+    private static bool ComponentNamed(Type type, string name)
+    {
+        if (type.FullName == name)
+            return true;
+        var identity = type.GetCustomAttribute<ComponentTypeAttribute>();
+        return identity is not null && (identity.Id == name || identity.Aliases.Contains(name));
+    }
+
+    /// <summary>The current member name for a track's member name, following <see cref="FormerlySerializedAsAttribute"/> aliases.</summary>
+    private static string MemberName(Type type, string name)
+    {
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
+        if (type.GetProperty(name, flags) is not null || type.GetField(name, flags) is not null)
+            return name;
+        foreach (var property in type.GetProperties(flags))
+            if (property.GetCustomAttributes<FormerlySerializedAsAttribute>().Any(alias => alias.Name == name))
+                return property.Name;
+        foreach (var field in type.GetFields(flags))
+            if (field.GetCustomAttributes<FormerlySerializedAsAttribute>().Any(alias => alias.Name == name))
+                return field.Name;
+        return name;
     }
 
     private (Func<T> Get, Action<T> Set) Accessors<T>(AnimationTrack track, object target, MemberInfo member)
