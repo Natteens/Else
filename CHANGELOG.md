@@ -4,6 +4,18 @@
 
 ### Added
 
+- Animation core: typed clips and tracks, interpolation for float, vector, quaternion and color values, held boolean and sprite keys, playback with events, completion and loops, and blending of several players by weight.
+- Versioned `.anim` clip assets loaded through `AssetDatabase.LoadAnimation`, with sprite references validated against the sprite index.
+- Platformer character animation: idle, run, jump, fall, crouch, crouch walk, dash and wall slide clips driven by the controller's gameplay state.
+- Animation manual page and a root README for the repository.
+- Repository `.gitattributes` that stores text with LF line endings and keeps binary assets intact.
+
+### Fixed
+
+- The `.gitignore` no longer ignores `.meta` files, so persistent asset identities are tracked.
+- The first-game marker example converts its world position to screen space before drawing.
+- Transform cycle errors are reported at the call site, not at the end of the frame.
+
 - Desktop application runtime with fixed and variable updates, game objects, components and hierarchical transforms.
 - Typed input actions and maps, rectangle drawing and an interactive Sandbox.
 - Headless runtime tests and a Windows, Linux and macOS build matrix.
