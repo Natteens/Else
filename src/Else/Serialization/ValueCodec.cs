@@ -25,7 +25,7 @@ internal static class ValueCodec
     public static void CheckType(Type type, ComponentRegistry registry, string path, HashSet<Type> stack)
     {
         type = Nullable.GetUnderlyingType(type) ?? type;
-        if (Scalars.Contains(type) || type.IsEnum || VectorSize(type) != 0 || type == typeof(Color32) || type == typeof(AssetReference) || type == typeof(InputAsset) || type == typeof(Texture2D) || type == typeof(Sprite) || IsReference(type))
+        if (Scalars.Contains(type) || type.IsEnum || VectorSize(type) != 0 || type == typeof(Color32) || type == typeof(AssetReference) || type == typeof(InputAsset) || type == typeof(AnimationClip) || type == typeof(Texture2D) || type == typeof(Sprite) || IsReference(type))
             return;
 
         if (stack.Count >= 24 || !stack.Add(type))
@@ -81,6 +81,12 @@ internal static class ValueCodec
             if (input.Id.IsEmpty || registry.Assets is null || registry.Assets != input.Source)
                 throw new InvalidDataException("Input resource belongs to a different project or has no asset identity.");
             return EncodeAsset(input.Id);
+        }
+        if (value is AnimationClip animation)
+        {
+            if (animation.Id.IsEmpty || registry.Assets is null || registry.Assets != animation.Source)
+                throw new InvalidDataException("Animation clip belongs to a different project or has no asset identity.");
+            return EncodeAsset(animation.Id);
         }
         if (type.IsEnum)
             return JsonSerializer.SerializeToElement(Enum.GetName(type, value) ??
@@ -209,7 +215,7 @@ internal static class ValueCodec
         type = underlying ?? type;
         if (IsReference(type))
             return reference(value.GetGuid(), type);
-        if (type == typeof(AssetReference) || type == typeof(InputAsset) || type == typeof(Texture2D) || type == typeof(Sprite))
+        if (type == typeof(AssetReference) || type == typeof(InputAsset) || type == typeof(AnimationClip) || type == typeof(Texture2D) || type == typeof(Sprite))
         {
             if (value.ValueKind != JsonValueKind.Object ||
                 !value.TryGetProperty("asset", out var token) || token.ValueKind != JsonValueKind.String ||
@@ -235,6 +241,7 @@ internal static class ValueCodec
             var assets = registry.Assets ?? throw new InvalidDataException("A project asset context is required.");
             if (type == typeof(Texture2D)) return assets.LoadTexture(id);
             if (type == typeof(Sprite)) return assets.LoadSprite(new AssetReference(id, subAsset));
+            if (type == typeof(AnimationClip)) return assets.LoadAnimation(id);
             return assets.LoadInput(id);
         }
         if (type.IsEnum)

@@ -11,6 +11,7 @@ public sealed class World : IDisposable
     private readonly Dictionary<ObjectId, Component> _componentsById = [];
     private readonly Queue<(Action Apply, Action? Cancel)> _pending = [];
     internal LifecycleCache Lifecycle { get; } = new();
+    internal AnimationBlendRegistry AnimationBlending { get; } = new();
     private bool _dispatching;
     private bool _disposed;
     private bool _sceneOperation;
@@ -328,6 +329,7 @@ public sealed class World : IDisposable
                 DestroyReverse(Subtree(obj), ref errors);
         _objects.Clear();
         Lifecycle.Clear();
+        AnimationBlending.Clear();
         Debug.Close();
         _physicsComponents?.Clear();
         if (_physics is { } physics) errors.Run(physics.Close);

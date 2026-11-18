@@ -22,6 +22,7 @@
 - [DebugDraw](manual/debug-draw.md)
 - [Physics Core 2D](manual/physics-2d.md)
 - [Character Movement 2D](manual/character-movement.md)
+- [Animation](manual/animation.md)
 - [Sprite shaders and materials](manual/sprite-materials.md)
 - [Textures and sprites](manual/textures-and-sprites.md)
 - [Serializable component state](manual/serialization.md)

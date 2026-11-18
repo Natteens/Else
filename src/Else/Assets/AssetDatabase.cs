@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 
 namespace Else;
 
-public enum AssetKind { Directory, Scene, Input, Source, Texture }
+public enum AssetKind { Directory, Scene, Input, Source, Texture, Animation }
 public sealed record AssetEntry(AssetId Id, string Path, AssetKind Kind);
 
 /// <summary>A project-scoped derived index. Authoring operations require a writable source index.</summary>
@@ -14,6 +14,7 @@ public sealed partial class AssetDatabase
     private Dictionary<string, AssetEntry> _paths = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<AssetId, AssetEntry> _ids = [];
     private readonly Dictionary<AssetId, InputAsset> _inputs = [];
+    private readonly Dictionary<AssetId, AnimationClip> _animations = [];
     private Dictionary<AssetId, TextureImportSettings> _textureSettings = [];
     private Dictionary<AssetId, TextureDescriptor> _descriptors = [];
 
@@ -100,6 +101,33 @@ public sealed partial class AssetDatabase
             _inputs.Add(id, asset);
         }
         return asset;
+    }
+
+    /// <summary>Loads an animation clip asset. Clips are cached per database and validated against the sprite index.</summary>
+    /// <exception cref="InvalidDataException">The asset is missing, malformed, or references an unknown sprite.</exception>
+    public AnimationClip LoadAnimation(AssetId id)
+    {
+        if (!_animations.TryGetValue(id, out var clip))
+        {
+            string path = GetPath(id, AssetKind.Animation);
+            clip = AnimationClipFile.Read(path);
+            foreach (var track in clip.Tracks)
+            {
+                if (track is not AnimationTrack<AssetReference> sprites)
+                    continue;
+                foreach (var key in sprites.Keys)
+                {
+                    if (!_ids.TryGetValue(key.Value.Id, out var texture) || texture.Kind != AssetKind.Texture)
+                        throw new InvalidDataException($"Animation '{path}' references sprite asset '{key.Value.Id}', which is not an imported texture.");
+                    if (!RegionList(key.Value.Id).Any(region => region.SubAsset == key.Value.SubAsset))
+                        throw new InvalidDataException($"Animation '{path}' references sprite '{key.Value.SubAsset}', which is missing from texture '{key.Value.Id}'.");
+                }
+            }
+            clip.Id = id;
+            clip.Source = this;
+            _animations.Add(id, clip);
+        }
+        return clip;
     }
 
     public void Refresh() => Scan(createMissing: true);
@@ -207,6 +235,7 @@ public sealed partial class AssetDatabase
         _textureSettings = nextSettings;
         _spriteRegions = nextRegions;
         _inputs.Clear();
+        _animations.Clear();
     }
 
     /// <summary>Restores a missing sidecar from this index's last successfully read identity.</summary>
@@ -329,7 +358,7 @@ public sealed partial class AssetDatabase
         EnsureIndexedSidecar(entry, path);
     }
 
-    internal AssetEntry[] RuntimeEntries() => Entries.Where(x => x.Kind is AssetKind.Scene or AssetKind.Input or AssetKind.Texture).ToArray();
+    internal AssetEntry[] RuntimeEntries() => Entries.Where(x => x.Kind is AssetKind.Scene or AssetKind.Input or AssetKind.Texture or AssetKind.Animation).ToArray();
 
     internal static AssetDatabase FromManifest(string root, AssetEntry[] entries, ImportedTexture[]? textures = null)
     {
@@ -344,7 +373,7 @@ public sealed partial class AssetDatabase
         }
         foreach (var entry in entries)
         {
-            if (entry is null || entry.Kind is not (AssetKind.Scene or AssetKind.Input or AssetKind.Texture) || entry.Id.IsEmpty ||
+            if (entry is null || entry.Kind is not (AssetKind.Scene or AssetKind.Input or AssetKind.Texture or AssetKind.Animation) || entry.Id.IsEmpty ||
                 AssetFiles.Normalize(entry.Path) != entry.Path || Kind(entry.Path) != entry.Kind)
                 throw new InvalidDataException($"Invalid runtime manifest entry '{entry}'.");
             var path = AssetFiles.FromRoot(root, entry.Path);
@@ -427,7 +456,7 @@ public sealed partial class AssetDatabase
 
     private static AssetKind Kind(string path) => TextureImporter.Supports(path) ? AssetKind.Texture : Path.GetExtension(path).ToLowerInvariant() switch
     {
-        ".scene" => AssetKind.Scene, ".input" => AssetKind.Input, _ => AssetKind.Source
+        ".scene" => AssetKind.Scene, ".input" => AssetKind.Input, ".anim" => AssetKind.Animation, _ => AssetKind.Source
     };
 
     private static AssetId ReadSceneId(string path)
