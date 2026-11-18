@@ -4,6 +4,7 @@
 
 ### Added
 
+- Engine source is licensed under the MIT License. Dependency licenses and sample asset provenance are listed in `THIRD-PARTY-NOTICES.md`, and the root notice is copied into published builds.
 - Animation core: typed clips and tracks, interpolation for float, vector, quaternion and color values, held boolean and sprite keys, playback with events, completion and loops, and blending of several players by weight.
 - Versioned `.anim` clip assets loaded through `AssetDatabase.LoadAnimation`, with sprite references validated against the sprite index.
 - Platformer character animation: idle, run, jump, fall, crouch, crouch walk, dash and wall slide clips driven by the controller's gameplay state.

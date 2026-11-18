@@ -115,4 +115,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Changes n
 
 ## License
 
-No license has been chosen for this repository yet, and there is no `LICENSE` file. Add one before distributing the engine or accepting outside contributions. Third-party components keep their own notices: see the `THIRD-PARTY-NOTICES.md` and `PHYSICS-NOTICES.md` files in the source tree.
+Else is released under the [MIT License](LICENSE). Copyright (c) 2026 Nathan Miranda.
+
+Dependencies keep their own licenses, which the MIT License does not change. Raylib and Raylib-cs are zlib-licensed, SDL3 is zlib-licensed, and Box2D is MIT-licensed. The Platformer character sheets are CC0 1.0. Some other sample art has no recorded source and is not covered by the MIT License. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for every dependency and asset, and the notices linked from it.

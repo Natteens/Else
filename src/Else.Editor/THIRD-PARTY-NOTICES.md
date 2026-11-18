@@ -5,7 +5,7 @@ The editor uses Avalonia 12.1.6 and Dock 12.1.5. Their NuGet manifests and the m
 | Component | Copyright attribution | Upstream |
 | --- | --- | --- |
 | Avalonia and its desktop and theme packages | Copyright (c) AvaloniaUI OÜ. All rights reserved. | [Source and license](https://github.com/AvaloniaUI/Avalonia/blob/cf8e564674700348947e93ab19105f27afe859a9/licence.md) |
-| Dock and its model, controls, and theme packages | Copyright © Wiesław Šoltés 2026 | [Source and license](https://github.com/wieslawsoltes/Dock/blob/9e85df60156fc2ba454ffaee7038ec8e37d8fe78/LICENSE) |
+| Dock and its model, controls, and theme packages | Copyright © Wiesław Sołtés 2026 | [Source and license](https://github.com/wieslawsoltes/Dock/blob/9e85df60156fc2ba454ffaee7038ec8e37d8fe78/LICENSE) |
 | SkiaSharp and HarfBuzzSharp managed bindings | © Microsoft Corporation. All rights reserved. | [SkiaSharp](https://github.com/mono/SkiaSharp) |
 | CommunityToolkit.Mvvm | .NET Foundation and Contributors. All rights reserved. | [CommunityToolkit](https://github.com/CommunityToolkit/dotnet) |
 | MicroCom.Runtime | Copyright 2021 Nikita Tsukanov | [MicroCom](https://github.com/kekekeks/MicroCom) |
