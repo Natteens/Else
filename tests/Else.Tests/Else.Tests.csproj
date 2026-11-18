@@ -13,4 +13,8 @@
     <ProjectReference Include="../../src/Else.ProjectTool/Else.ProjectTool.csproj" />
     <ProjectReference Include="../../samples/Else.Sandbox/Else.Sandbox.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="../../samples/Else.Platformer/Assets/Character/Character.aseprite" Link="Fixtures/Character.aseprite" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/Else.Platformer/Assets/Character/Run.png" Link="Fixtures/Run.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

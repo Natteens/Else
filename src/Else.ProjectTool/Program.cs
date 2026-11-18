@@ -4,7 +4,7 @@ using System.Globalization;
 try
 {
     if (args.Length < 2)
-        throw new ArgumentException("Use refresh <project>, prepare <project> <output>, sprites <project> <image>, or slice <project> <image> <width> <height> <prefix> [options].");
+        throw new ArgumentException("Use refresh <project>, prepare <project> <output>, sprites <project> <image>, slice <project> <image> <width> <height> <prefix> [options], or aseprite <project> <source file>.");
 
     string projectPath = Path.GetFullPath(args[1]);
     var project = GameProject.Load(projectPath);
@@ -19,6 +19,11 @@ try
         EditSprites(args, assets);
         return 0;
     }
+    if (args is ["aseprite", _, _])
+    {
+        ImportAseprite(args, assets);
+        return 0;
+    }
     if (args is not ["prepare", _, var destination])
         throw new ArgumentException("Expected refresh or prepare.");
 
@@ -31,6 +36,18 @@ catch (Exception error)
     return 1;
 }
 
+
+static void ImportAseprite(string[] arguments, AssetDatabase assets)
+{
+    assets.ReadSource();
+    if (!assets.TryGet(arguments[2], out var entry) || entry!.Kind != AssetKind.Source)
+        throw new ArgumentException($"'{arguments[2]}' is not an indexed source file.");
+    var result = Else.Aseprite.AsepriteImporter.Import(assets.GetPath(entry.Id, AssetKind.Source), Path.GetDirectoryName(assets.GetPath(entry.Id, AssetKind.Source))!);
+    assets.Refresh();
+    Console.WriteLine($"Sheet {result.SheetPath} ({result.Regions.Count} regions)");
+    foreach (var clip in result.Clips) Console.WriteLine($"Clip {clip}");
+    foreach (var stale in result.StaleClips) Console.WriteLine($"Stale, not deleted: {stale}");
+}
 
 static void EditSprites(string[] arguments, AssetDatabase assets)
 {
