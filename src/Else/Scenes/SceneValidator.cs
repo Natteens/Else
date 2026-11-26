@@ -40,6 +40,24 @@ internal static class SceneValidator
             }
         }
 
+        if (scene.PrefabInstances is { } prefabInstances)
+        {
+            var instanceIds = new HashSet<Guid>();
+            foreach (var prefab in prefabInstances)
+            {
+                if (prefab is null || prefab.SourceAsset.IsEmpty || string.IsNullOrWhiteSpace(prefab.SourceFingerprint) ||
+                    prefab.InstanceId == Guid.Empty || prefab.Objects is null ||
+                    !instanceIds.Add(prefab.InstanceId))
+                    throw Error(path, "prefab provenance requires unique instance IDs, a source asset and an object map.");
+                var sources = new HashSet<Guid>();
+                var instances = new HashSet<Guid>();
+                foreach (var identity in prefab.Objects)
+                    if (identity is null || identity.Source == Guid.Empty || identity.Instance == Guid.Empty ||
+                        !sources.Add(identity.Source) || !instances.Add(identity.Instance) || !objects.ContainsKey(identity.Instance))
+                        throw Error(path, "prefab provenance contains an invalid or duplicate object identity mapping.");
+            }
+        }
+
         var finished = new HashSet<Guid>();
         var chain = new HashSet<Guid>();
         foreach (var obj in scene.Objects)

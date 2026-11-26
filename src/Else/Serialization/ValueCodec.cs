@@ -129,7 +129,8 @@ internal static class ValueCodec
     }
 
     public static void RestoreMembers(object? owner, Dictionary<string, JsonElement> values, MemberSchema schema,
-        ComponentRegistry registry, Func<Guid, Type, object?> reference, string path)
+        ComponentRegistry registry, Func<Guid, Type, object?> reference, string path,
+        ReferenceRemappingContext? remapping = null)
     {
         foreach (var key in values.Keys)
             if (!schema.Keys.ContainsKey(key))
@@ -143,7 +144,7 @@ internal static class ValueCodec
 
             try
             {
-                var decoded = Decode(value, member.ValueType, registry, reference, memberPath, owner is null);
+                var decoded = Decode(value, member.ValueType, registry, ResolveReference, memberPath, owner is null);
                 if (owner is not null)
                     member.Write(owner, decoded);
             }
@@ -152,6 +153,8 @@ internal static class ValueCodec
                 throw new InvalidDataException($"{memberPath} ({member.ValueType}): {error.GetBaseException().Message}", error);
             }
         }
+
+        object? ResolveReference(Guid id, Type type) => reference(remapping is null ? id : remapping.Remap(id, type), type);
     }
 
     private static bool TrySelect(Dictionary<string, JsonElement> values, SerializedMember member,

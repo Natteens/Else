@@ -28,6 +28,7 @@
 - [Textures and sprites](manual/textures-and-sprites.md)
 - [Serializable component state](manual/serialization.md)
 - [Scenes](manual/scenes.md)
+- [Prefabs](manual/prefabs.md)
 
 ## Contributor documentation
 

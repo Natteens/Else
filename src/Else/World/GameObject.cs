@@ -20,6 +20,7 @@ public sealed class GameObject
     /// <summary>Gets this instance's process-lifetime runtime identity.</summary>
     public ObjectId Id { get; } = ObjectId.Allocate();
     public Guid PersistentId { get; }
+    internal PrefabOrigin? PrefabOrigin { get; set; }
     public string Name { get; }
     internal bool EffectiveActive { get; set; }
 

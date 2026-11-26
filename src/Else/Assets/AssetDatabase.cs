@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 
 namespace Else;
 
-public enum AssetKind { Directory, Scene, Input, Source, Texture, Animation }
+public enum AssetKind { Directory, Scene, Input, Source, Texture, Animation, Prefab }
 public sealed record AssetEntry(AssetId Id, string Path, AssetKind Kind);
 
 /// <summary>A project-scoped derived index. Authoring operations require a writable source index.</summary>
@@ -130,6 +130,27 @@ public sealed partial class AssetDatabase
         return clip;
     }
 
+    public PrefabAsset LoadPrefab(AssetId id, ComponentRegistry registry) =>
+        PrefabSerializer.Load(GetPath(id, AssetKind.Prefab), registry);
+
+    public AssetId CreatePrefab(string destination, GameObject root, ComponentRegistry registry)
+    {
+        RequireAuthoring();
+        var relative = AssetFiles.Normalize(destination);
+        if (Kind(relative) != AssetKind.Prefab || _paths.ContainsKey(relative))
+            throw new InvalidDataException("Choose a new .prefab path inside the project asset folder.");
+        var path = CheckDestination(relative, null);
+        var id = new AssetId(Guid.NewGuid());
+        PrefabSerializer.Save(path, id, root, registry);
+        try { AssetFiles.Write(path + ".meta", new Metadata(1, id), overwrite: false); }
+        catch (Exception error)
+        {
+            var errors = new CleanupErrors(); errors.Add(error); errors.Run(() => File.Delete(path)); errors.Throw();
+        }
+        Add(new AssetEntry(id, relative, AssetKind.Prefab), _paths, _ids);
+        return id;
+    }
+
     public void Refresh() => Scan(createMissing: true);
 
     public void ReadSource() => ReadSource(CancellationToken.None);
@@ -182,7 +203,12 @@ public sealed partial class AssetDatabase
                 var kind = Directory.Exists(path) ? AssetKind.Directory : Kind(path);
                 if (kind == AssetKind.Directory)
                     pending.Push(path);
-                var embedded = kind == AssetKind.Scene ? ReadSceneId(path) : AssetId.Empty;
+                var embedded = kind switch
+                {
+                    AssetKind.Scene => ReadSceneId(path),
+                    AssetKind.Prefab => ReadPrefabId(path),
+                    _ => AssetId.Empty
+                };
                 string sidecar = path + ".meta";
                 AssetId id;
                 TextureImportSettings? settings = null;
@@ -206,7 +232,7 @@ public sealed partial class AssetDatabase
                     missing.Add(new(id, relative, kind));
                 }
                 if (!embedded.IsEmpty && embedded != id)
-                    throw new InvalidDataException($"Scene identity at '{relative}' does not match its sidecar.");
+                    throw new InvalidDataException($"Embedded identity at '{relative}' does not match its sidecar.");
                 if (_paths.TryGetValue(relative, out var known) && known.Id != id)
                     throw new InvalidDataException($"Asset identity changed at '{relative}'. Restore the original sidecar or reopen the project after an intentional replacement.");
                 Add(new AssetEntry(id, relative, kind), nextPaths, nextIds);
@@ -250,6 +276,8 @@ public sealed partial class AssetDatabase
             throw new InvalidDataException($"Source '{entry.Path}' no longer exists.");
         if (entry.Kind == AssetKind.Scene && ReadSceneId(path) != entry.Id)
             throw new InvalidDataException($"Scene identity changed at '{entry.Path}'.");
+        if (entry.Kind == AssetKind.Prefab && ReadPrefabId(path) != entry.Id)
+            throw new InvalidDataException($"Prefab identity changed at '{entry.Path}'.");
         AssetFiles.Write(path + ".meta", new Metadata(1, entry.Id)
         {
             Texture = _textureSettings.GetValueOrDefault(entry.Id), Sprites = _spriteRegions.GetValueOrDefault(entry.Id)
@@ -300,7 +328,7 @@ public sealed partial class AssetDatabase
         bool created = false;
         try
         {
-            if (entry.Kind == AssetKind.Scene)
+            if (entry.Kind is AssetKind.Scene or AssetKind.Prefab)
             {
                 var scene = AssetFiles.Read<JsonObject>(from);
                 scene["id"] = id.ToString();
@@ -456,7 +484,8 @@ public sealed partial class AssetDatabase
 
     private static AssetKind Kind(string path) => TextureImporter.Supports(path) ? AssetKind.Texture : Path.GetExtension(path).ToLowerInvariant() switch
     {
-        ".scene" => AssetKind.Scene, ".input" => AssetKind.Input, ".anim" => AssetKind.Animation, _ => AssetKind.Source
+        ".scene" => AssetKind.Scene, ".input" => AssetKind.Input, ".anim" => AssetKind.Animation,
+        ".prefab" => AssetKind.Prefab, _ => AssetKind.Source
     };
 
     private static AssetId ReadSceneId(string path)
@@ -467,6 +496,17 @@ public sealed partial class AssetDatabase
             number != SceneSerializer.CurrentVersion || !scene.TryGetProperty("id", out var identity) ||
             identity.ValueKind != JsonValueKind.String || !AssetId.TryParse(identity.GetString(), out var id) || id.IsEmpty)
             throw new InvalidDataException($"Scene '{path}' has an invalid version or identity.");
+        return id;
+    }
+
+    private static AssetId ReadPrefabId(string path)
+    {
+        var prefab = AssetFiles.Read<JsonElement>(path);
+        if (prefab.ValueKind != JsonValueKind.Object || !prefab.TryGetProperty("version", out var version) ||
+            version.ValueKind != JsonValueKind.Number || !version.TryGetInt32(out var number) ||
+            number != PrefabSerializer.CurrentVersion || !prefab.TryGetProperty("id", out var identity) ||
+            identity.ValueKind != JsonValueKind.String || !AssetId.TryParse(identity.GetString(), out var id) || id.IsEmpty)
+            throw new InvalidDataException($"Prefab '{path}' has an invalid version or identity.");
         return id;
     }
 

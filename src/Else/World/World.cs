@@ -175,6 +175,32 @@ public sealed class World : IDisposable
         errors.Throw();
     }
 
+    internal void HydratePrefab(Action hydrate, Action? configure = null)
+    {
+        CheckMutable();
+        if (_dispatching) throw new InvalidOperationException("Prefab instantiation requires an idle world.");
+        var existing = _objects.Select(obj => obj.Id).ToHashSet();
+        try
+        {
+            _sceneOperation = true;
+            try { hydrate(); }
+            finally { _sceneOperation = false; }
+            configure?.Invoke();
+            var added = _objects.Where(obj => !existing.Contains(obj.Id)).ToArray();
+            foreach (var obj in added) obj.EffectiveActive = IsEffectivelyActive(obj);
+            foreach (var obj in added)
+                foreach (var component in obj.Components) component.AttachFromScene();
+        }
+        catch
+        {
+            _sceneOperation = false;
+            foreach (var root in _objects.Where(obj => !existing.Contains(obj.Id) &&
+                         (obj.Hierarchy.Parent is null || existing.Contains(obj.Hierarchy.Parent.Owner.Id))).ToArray())
+                Remove(root);
+            throw;
+        }
+    }
+
     internal void Update() => Dispatch(Phase.Update);
     internal void FixedUpdate(float seconds = 1f / 60)
     {

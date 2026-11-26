@@ -2,28 +2,40 @@ namespace Else;
 
 internal static class SceneRuntime
 {
-    public static SceneData Capture(World world, ComponentRegistry registry, Guid id, string name)
+    public static SceneData Capture(World world, ComponentRegistry registry, Guid id, string name,
+        IReadOnlyList<GameObject>? selection = null)
     {
+        var selected = selection ?? world.Objects;
         var members = new Dictionary<object, Guid>(ReferenceEqualityComparer.Instance);
-        foreach (var obj in world.Objects)
+        foreach (var obj in selected)
         {
             members.Add(obj, obj.PersistentId);
             foreach (var component in obj.Components)
                 members.Add(component, component.PersistentId);
         }
 
-        var objects = new ObjectData[world.Objects.Count];
-        var scene = new SceneData { Version = SceneSerializer.CurrentVersion, Id = id, Name = name, Objects = objects };
+        var objects = new ObjectData[selected.Count];
+        var provenance = selected.Where(obj => obj.PrefabOrigin is not null).GroupBy(obj => obj.PrefabOrigin!.InstanceId)
+            .Select(group => new PrefabInstanceData
+            {
+                SourceAsset = group.First().PrefabOrigin!.SourceAsset, InstanceId = group.Key,
+                SourceFingerprint = group.First().PrefabOrigin!.SourceFingerprint,
+                Objects = group.Select(obj => new PrefabObjectIdentity
+                    { Source = obj.PrefabOrigin!.SourceObjectId, Instance = obj.PersistentId }).ToArray()
+            }).ToArray();
+        var scene = new SceneData { Version = SceneSerializer.CurrentVersion, Id = id, Name = name, Objects = objects,
+            PrefabInstances = provenance };
         for (var i = 0; i < objects.Length; i++)
         {
-            var obj = world.Objects[i];
+            var obj = selected[i];
             var transform = obj.Transform;
             var position = transform.Position;
             var rotation = transform.Rotation;
             var scale = transform.Scale;
             var data = new ObjectData
             {
-                Id = obj.PersistentId, Name = obj.Name, Active = obj.Active, Parent = transform.Parent?.Owner.PersistentId,
+                Id = obj.PersistentId, Name = obj.Name, Active = obj.Active,
+                Parent = transform.Parent is { } parent && members.ContainsKey(parent.Owner) ? parent.Owner.PersistentId : null,
                 Transform = new TransformData
                 {
                     Position = [position.X, position.Y, position.Z],
@@ -59,13 +71,20 @@ internal static class SceneRuntime
             throw new InvalidDataException("Reference target is outside the captured scene or was removed.");
     }
 
-    public static void Hydrate(World world, SceneData scene, ComponentRegistry registry)
+    public static void Hydrate(World world, SceneData scene, ComponentRegistry registry,
+        ReferenceRemappingContext? remapping = null, IReadOnlyDictionary<Guid, PrefabOrigin>? origins = null)
     {
         var objects = new Dictionary<Guid, GameObject>();
         var components = new Dictionary<Guid, Component>();
         foreach (var definition in scene.Objects)
         {
             var obj = world.StageObject(definition.Name, definition.Id, definition.Active);
+            if (origins is not null && origins.TryGetValue(definition.Id, out var origin)) obj.PrefabOrigin = origin;
+            if (scene.PrefabInstances is { } instances)
+                foreach (var provenance in instances)
+                    foreach (var identity in provenance.Objects)
+                        if (identity.Instance == definition.Id)
+                            obj.PrefabOrigin = new PrefabOrigin(provenance.SourceAsset, provenance.SourceFingerprint, provenance.InstanceId, identity.Source);
             objects.Add(definition.Id, obj);
             var transform = definition.Transform;
             obj.Transform.RestoreLocal(SceneValidator.VectorFrom(transform.Position),
@@ -109,7 +128,7 @@ internal static class SceneRuntime
             {
                 registry.TryResolve(entry.Type, out var metadata);
                 ValueCodec.RestoreMembers(components[entry.Id], entry.Values, metadata.Schema, registry,
-                    Resolve, SceneValidator.ComponentPath(scene, definition, entry));
+                    Resolve, SceneValidator.ComponentPath(scene, definition, entry), remapping);
             }
 
         object Resolve(Guid id, Type type) => type == typeof(GameObject) ? objects[id] : components[id];

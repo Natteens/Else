@@ -19,6 +19,23 @@ internal sealed record SceneData
     public required Guid Id { get; init; }
     public required string Name { get; init; }
     public required ObjectData[] Objects { get; init; }
+    public PrefabInstanceData[]? PrefabInstances { get; init; }
+}
+
+internal sealed record PrefabInstanceData
+{
+    public required AssetId SourceAsset { get; init; }
+    public required string SourceFingerprint { get; init; }
+    public required Guid InstanceId { get; init; }
+    public required PrefabObjectIdentity[] Objects { get; init; }
+}
+
+internal sealed record PrefabOrigin(AssetId SourceAsset, string SourceFingerprint, Guid InstanceId, Guid SourceObjectId);
+
+internal sealed record PrefabObjectIdentity
+{
+    public required Guid Source { get; init; }
+    public required Guid Instance { get; init; }
 }
 
 internal sealed record ObjectData
